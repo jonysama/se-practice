@@ -1,5 +1,16 @@
-' diagrams/after.puml — the same view of your FINAL code. It must show rooms, booking, filter
-' and the UI (App and any components), with an arrow for each import. Replace this stub.
-'
-@startuml
+﻿@startuml
+title SIS #04 - after refactoring
+package "app/src" {
+  [main.tsx] as Main
+  [App.tsx] as App
+  [rooms.ts] as Rooms
+  [booking.ts] as Booking
+  [filter.ts] as Filter
+}
+Main --> App : renders
+App --> Rooms : ROOMS, Room
+App --> Filter : filterRooms
+App --> Booking : checkRoom
+Booking ..> Rooms : Room type
+Filter ..> Rooms : Room type
 @enduml
