@@ -1,0 +1,16 @@
+﻿@startuml
+title SIS #04 - before refactoring (starter)
+package "app/src" {
+  [main.tsx] as Main
+  [App.tsx] as App
+}
+Main --> App : renders
+note right of App
+  Everything in one component:
+  - ROOMS (2 rooms, no capacity/equipment)
+  - toMinutes / fmt helpers
+  - check() - AC1-AC5
+  - form, room select, blocked checkbox
+  - result + bookings list
+end note
+@enduml

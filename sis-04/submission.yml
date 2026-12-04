@@ -1,0 +1,43 @@
+schema: 1
+assignment: "sis-04"
+
+student:
+  name: Zhanibek Alimkulov
+  student_id: 24B031621
+  group: Monday 16:00-19:00
+  github: jonysama
+
+assistant:
+  tool: DeepSeek (web chat)
+  model: not displayed
+
+project:
+  start_from: starter
+  baseline_commit: 49e5b72
+  language: ts
+  vitest: 3.2.7
+
+counts:
+  rooms: 5
+  tests_original: 0
+  tests_final: 16
+  risks: 4
+  exchanges: 3
+
+checker:
+  pass: 33
+  fail: 0
+  error: 0
+  commit: 0ba5662
+  known_fails: []
+
+review_findings:
+  - "F2: the assistant's filter used equipment.some(), so a room with only a projector matched projector + whiteboard; the F2 test caught it"
+  - "B3: the assistant's first touching test used identical intervals (600-660 vs 600-660), not touching; I changed it to 660-720 vs 600-660"
+  - "AC4: checkRoom must use the chosen room's bookings — the F5 test proves r1 returns false and r2 returns true at the same times"
+
+honesty:
+  baseline_unchanged: yes
+  runs_unedited: yes
+  no_invented_metrics: yes
+  ai_usage_disclosed: yes

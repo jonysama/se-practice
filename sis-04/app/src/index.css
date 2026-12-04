@@ -1,0 +1,32 @@
+﻿* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f0f4f9; color: #16233a; line-height: 1.5; }
+.page { max-width: 760px; margin: 2rem auto; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; }
+section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e9f0; }
+section:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+.row { display: flex; flex-wrap: wrap; gap: 1rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; margin-top: 0.5rem; }
+label.inline { flex-direction: row; align-items: center; gap: 0.4rem; }
+input[type='number'], input[type='time'] { padding: 0.45rem 0.6rem; border: 1px solid #cdd6e0; border-radius: 6px; font-size: 0.9rem; }
+button { padding: 0.6rem 1.2rem; border: 0; border-radius: 8px; background: #16233a; color: white; cursor: pointer; font-size: 0.9rem; }
+button:hover { background: #2a3d5c; }
+.result { margin-top: 1rem; font-weight: 600; font-size: 1.1rem; }
+.available { color: #2f8f84; }
+.unavailable { color: #c0392b; }
+.error { color: #c0392b; margin-top: 0.75rem; }
+.equipment { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+.equipment label { margin-top: 0; }
+.rooms { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.rooms li button { width: 100%; text-align: left; margin: 0; background: #eef2f8; color: #16233a; font-size: 0.9rem; padding: 0.6rem 0.8rem; font-weight: 400; }
+.rooms li button:hover { background: #dde6f2; }
+.rooms li.selected button { background: #16233a; color: white; }
+.blocked { color: #c0392b; }
+.rooms li.selected .blocked { color: #ff9b8a; }
+.empty { color: #6b7a90; font-style: italic; padding: 0.75rem 0; }
+@media (max-width: 480px) {
+  .page { margin: 0; border-radius: 0; padding: 1rem; }
+  .row { flex-direction: column; }
+  .equipment { flex-direction: column; gap: 0.5rem; }
+}
