@@ -37,6 +37,7 @@ function validateInput(value: unknown): Readonly<ExplanationInput> {
       typeof start !== 'string' || !clock.test(start) ||
       typeof end !== 'string' || !(clock.test(end) || end === '24:00') ||
       typeof reasonCode !== 'string' || !Object.prototype.hasOwnProperty.call(fallback, reasonCode) ||
+      (start >= end && reasonCode !== 'invalid_time') ||
       typeof isAvailable !== 'boolean' || isAvailable !== (reasonCode === 'available')) {
     throw new TypeError('The checked request contains invalid explanation data.');
   }

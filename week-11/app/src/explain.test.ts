@@ -48,3 +48,9 @@ test('E9 F4: thrown error uses the overlap fallback', async () => {
   expect(result.source).toBe('fallback');
   expect(result.explanation).toMatch(/overlap/i);
 });
+
+test('F3 rejects a reversed interval reported as available before calling the adapter', async () => {
+  const adapter = vi.fn(mockAdapter);
+  await expect(explainAvailability({ ...request(), start: '12:30' }, adapter)).rejects.toThrow();
+  expect(adapter).not.toHaveBeenCalled();
+});
