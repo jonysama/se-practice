@@ -1,0 +1,52 @@
+# sis-05/submission.yml — factual declaration; student review pending.
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: "Zhanibek Alimkulov"
+  student_id: "24B031621"
+  group: "Monday 16:00-19:00"
+  github: "jonysama"
+
+assistant:
+  tool: "ChatGPT (web)"
+  model: "GPT-6.2"
+
+project:
+  name: "Smart Campus Room Availability Checker"
+  language: typescript
+  origin: smart-campus
+  baseline_commit: 19b7e15e6757f4d21caaf2c48d72648cb62d5a4c
+
+counts:
+  findings: 7
+  risks: 6
+  risks_confirmed: 4
+  exchanges: 3
+
+decision:
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: d846786
+  known_fails: []
+
+review_findings:
+  - "R1: independent regression rejected NaN only after the current-time guard was added."
+  - "R2: zero attendees returned three fixture rooms before the positive-integer guard."
+  - "R3: time-input handlers do not reset the display; browser reproduction remains unverified."
+  - "3a: baseline lacked CI; the new isolated workflow verifies both test runners."
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: no
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

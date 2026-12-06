@@ -1,0 +1,64 @@
+name: SIS 05 verification
+on:
+  push:
+    branches: [sis-05]
+    paths:
+      - 'sis-05/**'
+      - '.github/workflows/sis-05.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 19b7e15e6757f4d21caaf2c48d72648cb62d5a4c
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Baseline install
+        working-directory: baseline/sis-05/project
+        run: npm ci --no-audit --no-fund
+      - name: Baseline tests
+        working-directory: baseline/sis-05/project
+        run: npm test
+      - name: Baseline type check
+        working-directory: baseline/sis-05/project
+        run: npx --no-install tsc --noEmit
+      - name: Baseline build
+        working-directory: baseline/sis-05/project
+        run: npm run build
+      - name: Pattern decision checks
+        working-directory: sis-05/project
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-name-pattern="AC[1-4]" --test-reporter=spec test/domain.test.mjs
+      - name: Final install
+        working-directory: sis-05/project
+        run: npm ci --no-audit --no-fund
+      - name: Final tests
+        working-directory: sis-05/project
+        run: npm test
+      - name: Final type check
+        working-directory: sis-05/project
+        run: npx --no-install tsc --noEmit
+      - name: Final build
+        working-directory: sis-05/project
+        run: npm run build
+      - name: Independent regression tests
+        working-directory: sis-05/project
+        run: node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-reporter=spec test/domain.test.mjs
+      - name: Clean submission checkout
+        if: always()
+        run: |
+          git archive HEAD sis-05 | tar -x -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/sis-05"
+          set +e
+          python tests/check_sis.py
+          checker_status=$?
+          python tests/validate_submission.py
+          validator_status=$?
+          if [ "$checker_status" -ne 0 ] || [ "$validator_status" -ne 0 ]; then exit 1; fi
