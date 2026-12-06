@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Smart Campus Room Availability Checker
+# AGENTS.md — Smart Campus Room Availability Checker
 
 Instructions for any coding agent working in this project. Read this file before you change
 anything, and follow it over any general habit of yours.
@@ -9,7 +9,7 @@ A React + TypeScript page (Vite) that tells a student whether a campus room is f
 requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
 the tests are in `src/booking.test.ts`.
 
-Use fictional room names and fictional bookings.
+Use one fictional room and fictional bookings. Do not use secrets.
 
 ## Acceptance contract
 
@@ -18,6 +18,7 @@ Use fictional room names and fictional bookings.
 - AC3 Reject a blocked room.
 - AC4 Reject overlaps; allow bookings that only touch at endpoints.
 - AC5 Return Available / Unavailable without changing booking data.
+- AC6 Preserve clear UI feedback on desktop and mobile.
 
 ## Commands
 
