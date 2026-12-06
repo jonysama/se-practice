@@ -1,0 +1,49 @@
+schema: 1
+week: "11"
+
+student:
+  name: Zhanibek Alimkulov
+  student_id: 24B031621
+  github: jonysama
+assistant:
+  tool: OpenAI Codex
+  model: GPT-6
+  environment: other
+reviewer:
+  tool: OpenAI Codex
+  model: GPT-6
+  same_model_as_builder: yes
+project:
+  starting_point: week-10
+  baseline_commit: 9a161d5
+  language: ts
+  vitest: 3.2.7
+feature:
+  adapter: mock
+  timeout_ms: 1500
+  prompt_chosen: B
+counts:
+  tests_baseline: 2
+  tests_final: 14
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 3
+decision:
+  fixed: [V1, V2]
+  demo_ready: yes
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 48230d9
+  known_fails: []
+review_findings:
+  - V1 reversed intervals with an available reason reached the adapter, now rejected.
+  - V2 the original E1-E9 suite missed contradictory responses and invented times, now covered.
+  - V3 explain.ts falls back when a safe paraphrase is outside its mock vocabulary.
+honesty:
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
