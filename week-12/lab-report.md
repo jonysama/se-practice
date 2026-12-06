@@ -403,7 +403,7 @@ Proposed recommendation: both implementations meet the shared contract at 8/8. T
 
 | Check | Why it stays |
 | --- | --- |
-| Pending final course checker | The actual checker and validator will be run and the declaration synchronized. |
+| none | GitHub Actions run 47687548974: 18 PASS, 0 FAIL, 0 ERROR. The declaration records this run. |
 
 
 ## 10. Reflection
