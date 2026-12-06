@@ -59,7 +59,7 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ### 3.1 The user story
 
-<!-- The deck's sentence, exactly. -->
+As a student, I want a short explanation of room availability so I understand the decision.
 
 ### 3.2 The contract
 
@@ -67,25 +67,25 @@ One row per field. **Validation** is what you reject, and how.
 
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string | Trim and require 1–60 characters. |
+| `start` | input | HH:MM | Require a clock time from 00:00 to 23:59. |
+| `end` | input | HH:MM | Allow clock times and the existing 24:00 endpoint. |
+| `isAvailable` | input | boolean | Must agree with the deterministic reason. |
+| `reasonCode` | input | enum | available, overlap, past_time, invalid_time, too_long or room_blocked. |
+| `explanation` | output | string | Require 1–280 characters, at most two sentences, matching status and only supplied facts. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
 F1–F5 (README §3.4), then what the student sees in each failure:
 
-<!-- Write below this line -->
+F1 Preserve booking rules. F2 Explain only the supplied decision and reason. F3 Reject malformed or oversized input. F4 Recover from timeout or adapter failure. F5 Label generated text separately from status.
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | A validation message. The adapter is never called. |
+| The model times out | A local explanation based on the reason. |
+| The model fails (error, no key) | The same local fallback. |
+| The model's answer contradicts the decision, or invents a detail | Discard the answer and display the local fallback. |
 
 ### 3.4 The flow
 
@@ -93,7 +93,7 @@ A written flow with arrows (`->`), or a diagram in a code block. Name your check
 adapter, and say which one decides availability.
 
 ```text
-(paste here)
+request -> availabilityReason / canBook (decide) -> checked input -> mockAdapter -> checked explanation or fallback -> page
 ```
 
 ---
