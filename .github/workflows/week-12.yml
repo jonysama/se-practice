@@ -1,0 +1,37 @@
+name: Week 12 evidence
+on:
+  push:
+    branches: [week-12]
+    paths: ['week-12/**', '.github/workflows/week-12.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 2878293036f36588a0f1808c96b3e136edacdd69
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Baseline tests and build
+        working-directory: week-12/app
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Baseline browser screenshot
+        working-directory: week-12/app
+        run: |
+          mkdir -p ../evidence
+          npm run dev -- --host 127.0.0.1 > /tmp/week12-vite.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:5173/ >/dev/null && break; sleep 1; done
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --window-size=1200,850 --virtual-time-budget=4000 --screenshot="$PWD/../evidence/baseline.png" http://127.0.0.1:5173/
+          file ../evidence/baseline.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-evidence
+          path: week-12/evidence/baseline.png
