@@ -1,25 +1,30 @@
-﻿# Smart Campus Room Availability Checker - SIS #04
+# Smart Campus Room Availability Checker
+
+Local React and TypeScript prototype with five fictional rooms. It checks availability but does not reserve rooms or store personal data.
 
 ## Setup
+Use Node.js 22.16+ and npm. From this directory run `npm ci` to install the locked packages.
 
-`ash
-npm install
-``n
-## Run
+## Run and checks
+```sh
+npm run dev -- --host 127.0.0.1
+npm test
+npx --no-install tsc --noEmit
+npm run build
+```
+Open the local URL printed by Vite; stop the server with Ctrl+C. The build writes dist/ locally and does not deploy. No external service or environment variables are needed.
 
-`ash
-npm run dev
-``n
-Open the URL printed by Vite (usually http://localhost:5173).
+Independent domain checks (no npm packages required):
+```sh
+node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-reporter=spec test/domain.test.mjs
+```
 
-## Test
-
-`ash
-npx vitest run
-``n
 ## Modules
+- src/rooms.ts: fictional catalog.
+- src/booking.ts: interval and selected-room rules.
+- src/filter.ts: capacity and all-equipment filters.
+- src/App.tsx: filters, room list, form and result.
+- src/*.test.ts: original Vitest suite.
+- test/domain.test.mjs: independent acceptance and regression tests.
 
-- src/rooms.ts - Room type and ROOMS catalog (5 fictional rooms)
-- src/booking.ts - canBook (AC1-AC5) and checkRoom (F3, F5)
-- src/filter.ts - ilterRooms (F1, F2)
-- src/App.tsx - page: filter UI, room list, time form, result; imports rules only
+See AGENTS.md for coding agent boundaries.
