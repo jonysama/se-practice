@@ -34,3 +34,10 @@ test('AC4: selected room and input preservation', () => {
   assert.equal(checkRoom(rooms, 'missing', request), false);
   assert.deepEqual(rooms, before);
 });
+
+test('test_R1_invalid_current_time', () => {
+  for (const now of [NaN, -1, -Infinity, 600.5]) {
+    assert.equal(canBook({ ...request, now }), false, `now=${now}`);
+  }
+  assert.equal(canBook({ ...request, now: 0 }), true);
+});

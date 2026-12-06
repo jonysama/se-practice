@@ -3,6 +3,7 @@
 type CanBookArgs = { start: number; end: number; now: number; blocked: boolean; bookings: { start: number; end: number }[]; };
 
 export function canBook({ start, end, now, blocked, bookings }: CanBookArgs): boolean {
+  if (!Number.isInteger(now) || now < 0 || now >= 1440) return false;
   if (!(0 <= start && start < end && end <= 1440)) return false;
   if (start <= now) return false;
   if (end - start > 120) return false;
