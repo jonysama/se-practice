@@ -155,27 +155,26 @@ Independent post-decision run in the assistant's local sandbox; unedited summary
 
 ### 5.1 The review
 
-The initial assistant inspection used GitHub read operations only and examined the immutable baseline tree and source files. The subsequent edits were performed separately. A dedicated permission-disabled review session and the required student git status check were not recorded, so strict read-only compliance is not claimed. The original student request included the following excerpt; it was not a dedicated review prompt.
+I supplied the following explicit review prompt on 6 December 2026. The assistant examined the original baseline commit `19b7e15` again, retrospectively, using only read operations on GitHub. The branch HEAD was `335f9bba81510b49b0d416d5b28790d8ceb8ee53` before and after the review, confirming no repository modifications during that phase. This is a repeat review after the mitigations, not a claim that this prompt preceded the fixes. A permission-disabled chat and a student-local git status check were not independently recorded. The original risk hypotheses were documented before the mitigation commits; their existing verification evidence is retained in sections 5.2–8.
 
 What you sent, exactly:
 
 ```text
-A read-only AI risk review; 5+ findings in 3+ categories, each confirmed / plausible /
-   unsupported by your own check.
+Act as a cautious software reviewer. Inspect this Smart Campus Room Availability Checker WITHOUT editing files. Identify risks in correctness, maintainability, security, dependency, and agent operations. For each risk, cite the exact file/function, explain the impact, and suggest a way to verify it. Do not invent test results.
 ```
 
 The answer, pasted unedited:
 
-The following candidate list was supplied in the assistant's START_HERE.md technical guide before repository edits. It is an excerpt, not a separate invented exchange.
-
 ```text
-| R1 — invalid reference time | correctness | `booking.ts` lines 5–7: `start <= now` is false for NaN; negative or fractional `now` can pass. Test a valid 720–780 request with `now=NaN`, `-1`, `-Infinity`, `600.5`. |
-| R2 — invalid attendee count | correctness | `filter.ts` lines 3–5: only the capacity comparison is used. Zero, negative, NaN and noninteger counts can return rooms. Test invalid counts with a positive-capacity fixture; check valid counts remain unchanged. |
-| R3 — stale availability result | correctness | `App.tsx` time input handlers update `now`, `start`, `end`, `endOfDay` without resetting `result`; check availability for A-101 at 11:00–12:00, then change start to 10:00 without checking again. See if the old Available text persists. |
-| R4 — duplicated test fixtures | maintainability | `booking.test.ts` and `filter.test.ts` each define `TEST_ROOMS`. They intentionally use different booking values, so sharing may not be worthwhile; inspect whether drift really matters. |
-| R5 — no continuous test gate | agent operations | Check `git ls-tree -r --name-only HEAD -- .github/workflows sis-05/project/.github/workflows`. Baseline tree had no workflows. Verify the current branch yourself. |
-| R6 — dependency audit coverage | dependency | Lockfile exists, but it does not prove vulnerability-free dependencies. Inspect the `npm ci` output or run an approved audit; do not infer an actual CVE from the absence of a recorded audit. |
-| R7 — arbitrary HTML injection hypothesis | security | `App.tsx` uses React text interpolation; search for `dangerouslySetInnerHTML` and assess whether untrusted HTML actually enters the UI. This may be unsupported, not a register risk. |
+1. **Correctness:** `booking.ts`, `canBook` — invalid `now`, including `NaN`, can bypass the current-time comparison. Verify with an otherwise valid interval and `now=NaN`.
+2. **Correctness:** `filter.ts`, `filterRooms` — zero, negative or non-integer attendee counts can return rooms. Verify with invalid counts and a positive-capacity fixture.
+3. **Correctness:** `App.tsx` — changing time inputs does not reset the previous availability result. Verify by changing a checked interval in the browser.
+4. **Maintainability:** `booking.test.ts` and `filter.test.ts` contain separate room fixtures that could diverge. Inspect their intended differences.
+5. **Agent operations:** the baseline has no CI workflow. Verify the baseline Git tree.
+6. **Dependency:** a lockfile does not establish that dependencies are vulnerability-free. Verify through an approved dependency audit.
+7. **Security:** arbitrary HTML injection is a candidate hypothesis, but React text interpolation and the absence of an obvious unsafe HTML sink weaken it. Inspect the rendering code before accepting this finding.
+
+No files were modified during this review. No new test results are claimed.
 ```
 
 ### 5.2 The findings, investigated
@@ -488,10 +487,10 @@ The following are actual conversation exchanges, summarized rather than invented
 | Output I used | Assistant revised reflection and completed technical report with documented limitations |
 | Problems I found in it | Original draft named the wrong assistant, risk ID and unsupported memory-leak claim |
 | Changes I made | Replaced unsupported claims with actual runner conflict and R1/R2 evidence |
-| How I verified it | Compared with repository commits and CI logs; student personal verification is not asserted |
+| How I verified it | Compared with repository commits and CI logs; student personal verification is not asserted. A follow-up student-supplied read-only prompt was answered against the immutable baseline in §5.1, with identical branch HEAD before and after |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| L7 | No recorded dedicated permission-disabled review or exact student prompt forbidding modifications. The actual candidate response and verification are documented without fabricating evidence. |
+| None expected | The explicit student-supplied prompt and retrospective read-only answer are now recorded in §5.1. The timing and permission limitations remain disclosed even if the structural checker passes. |

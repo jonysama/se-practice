@@ -5,7 +5,7 @@
 | ChatGPT (web) | GPT-6.2 | Baseline inspection, candidate risk review, technical implementation, tests, report draft and revision of student-supplied reflection | project/AGENTS.md, project/README.md, project/src/booking.ts, project/src/filter.ts, project/test/domain.test.mjs, project/package.json, .github/workflows/sis-05.yml, report.md, AI_USAGE.md, submission.yml, evidence/ |
 | GitHub Actions | Not an AI model | Actual npm, TypeScript, Vite and Node checks | No committed source modifications |
 
-**The risk review ran in a mode where the assistant could not modify files, and git status showed no change afterwards:** no — initial inspection used read-only calls, but no dedicated permission-disabled session or student git status evidence was recorded.
+**The risk review ran in a mode where the assistant could not modify files, and git status showed no change afterwards:** no — the student later supplied an explicit no-edit prompt; the repeated baseline review used read-only GitHub calls and the branch HEAD was identical before and after (335f9bb). No dedicated permission-disabled session or student-local git status evidence was recorded. This repeat review followed the fixes.
 
 **Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** no — assistant performed the documented checks; independent student verification pending.
 
