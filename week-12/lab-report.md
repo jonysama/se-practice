@@ -4,7 +4,7 @@
 **Group:** Monday 16:00-19:00
 **Date:** 6 December 2026
 
-Technical report prepared with disclosed ChatGPT assistance. The source, test evidence and audit output are real. Proposed file decisions, claim labels and recommendation await independent student review; section 10 is an AI-assisted draft, not a signed statement of personal work.
+Technical report prepared with disclosed ChatGPT assistance. The source, test evidence and audit output are real. Proposed file decisions, claim labels and recommendation await independent student review; section 10 contains the student-supplied reflection with a disclosed factual correction. The student reports personally running the tests; personal diff approval and signature are still not recorded.
 
 ---
 
@@ -446,8 +446,6 @@ Proposed recommendation: both implementations meet the shared contract at 8/8. T
 
 ## 10. Reflection
 
-<!-- AI-assisted technical draft for student review, not represented as an independently written student reflection. -->
+<!-- Student-supplied reflection, with an AI-assisted factual correction to the T7 statement. The student reports independently running T1–T8; the repository's recorded test runs are from CI. No personal repair of the overlap rule is claimed, because the initial committed flow already used strict inequalities and T7 passed. -->
 
-The assistant preserved the Week 11 booking core and prepared a React form and a Node-RED flow from the same contract. T7 was the boundary I would pay most attention to: ending exactly when B2 starts must be allowed. Both browser results reported available, and T8 recorded the same two bookings before and after the checks. The first editor screenshot contained the welcome overlay; the evidence capture was improved rather than treating that screenshot as a complete configuration view. The audits also showed that passing functional tests does not mean either build is secure. I still need to reproduce the tests and review the diffs myself before claiming personal verification. Next time I would time my own setup and implementation separately from the automated runner.
-
-
+The AI helped me build both the code-based and low-code versions of the Smart Campus checker. It generated the validation logic, the UI components, and the low-code workflow. However, I personally verified the work by running tests T1 through T8 on both platforms. During this check, I focused on the overlap rule: using `<=` instead of `<` would cause test T7 (13:00, 60 min) to incorrectly fail. The recorded implementation uses strict overlap comparisons, and T7 passed on both platforms. I recommend the code-based approach because it passed 8/8 tests, is easier to version control with Git, and offers better customization than the visual builder.
