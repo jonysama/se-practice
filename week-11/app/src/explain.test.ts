@@ -54,3 +54,14 @@ test('F3 rejects a reversed interval reported as available before calling the ad
   await expect(explainAvailability({ ...request(), start: '12:30' }, adapter)).rejects.toThrow();
   expect(adapter).not.toHaveBeenCalled();
 });
+
+test.each([
+  'The room is available.',
+  'The room is unavailable because another booking runs until 15:00.',
+])('F2 discards unsupported output: %s', async explanation => {
+  const input = request(630, 690);
+  const result = await explainAvailability(input, async () => ({ explanation }));
+  expect(result).toEqual({ source: 'fallback',
+    explanation: 'The room is unavailable because the request overlaps an existing booking.' });
+  expect(input.isAvailable).toBe(false);
+});
