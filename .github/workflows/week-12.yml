@@ -99,7 +99,7 @@ jobs:
       - name: Commit genuine screenshots and test output once
         run: |
           if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then echo 'Branch moved; keep run artifacts'; exit 0; fi
-          if git cat-file -e HEAD:week-12/evidence/browser-results.json 2>/dev/null && [ "${{ github.event.head_commit.message }}" != "week-12: improve visual editor evidence" ]; then echo "Existing committed evidence retained; fresh results in run artifacts"; exit 0; fi
+          if git cat-file -e HEAD:week-12/evidence/browser-results.json 2>/dev/null; then echo "Existing committed evidence retained; fresh results in run artifacts"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add week-12/evidence/code-desktop.png week-12/evidence/code-narrow.png week-12/evidence/lowcode-form.png week-12/evidence/lowcode-editor.png week-12/evidence/browser-results.json week-12/evidence/code-audit.json week-12/evidence/lowcode-audit.json
