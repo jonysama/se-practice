@@ -24,5 +24,7 @@
 
 **Anything I accepted from the AI without fully understanding it:** Student acceptance and understanding are not independently confirmed. In particular, review the JSONata expression, local editor permissions, audit results and source diffs. Section 10 is explicitly an AI-assisted draft, not an independent student reflection.
 
+The student subsequently supplied both deck prompts directly in chat. The follow-up answers are recorded in lab-report.md §§4.3 and 9.2, with their retrospective timing disclosed. No additional student test runs or personal verification are claimed.
+
 Signed: pending student review
 Date: 6 December 2026

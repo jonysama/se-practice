@@ -122,6 +122,23 @@ I preserved the Week 11 booking calculation and its original tests. The new vali
 ```
 
 
+
+#### Follow-up student-supplied prompt (retrospective)
+
+The student sent this exact prompt in the chat after the original implementations and CI runs. The words 'my computer' are in the supplied prompt; the actual verified environment remains GitHub Actions. The original exchange above is retained to preserve chronology. This follow-up did not change either implementation or claim a student-local run.
+
+```text
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my computer (React + TypeScript, Vite). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
+```
+
+The assistant's follow-up answer, unedited:
+
+```text
+The implementation preserves the original Week 11 booking rules and all six shared acceptance criteria. Input validation, availability calculation and presentation are separated into independent modules. The React interface accepts the start time, duration, current time and room status, then displays `isAvailable`, `reasonCode` and a readable message.
+
+The fictional bookings B1 and B2 remain unchanged during availability checks. The existing and additional unit tests passed 29/29, and all eight shared browser test cases passed. The application is limited to local availability checking and does not create actual reservations.
+```
+
 ### 4.4 Every changed file, decided
 
 Proposed decisions following assistant source and diff inspection; student acceptance not yet recorded. Code-build commit [865499f](https://github.com/jonysama/se-practice/commit/865499feca75cb7b50d7cf1f8865a9df2e2d0954).
@@ -379,6 +396,27 @@ The answer, pasted unedited:
 Both builds passed 8/8 browser acceptance cases, including the strict overlap boundary and unchanged bookings. The code build retained 14 original tests and now has 29 unit tests in total, which provides additional regression coverage. Node-RED offers a visually inspectable flow and an exportable JSON configuration, but portability still depends on its runtime. The measured automated setup was 2 seconds for code and 7 seconds for Node-RED; this does not establish that either approach is universally faster. Both dependency audits reported vulnerabilities (5 and 21 respectively), so neither is production-ready merely because the tests pass. Local-only bindings and the observed hostile-input results support limited local use; production authentication, patch status and public sharing require separate evidence. I recommend the code build for this small feature because its existing deterministic core and unit tests simplify ongoing regression review.
 ```
 
+
+
+#### Follow-up student-supplied prompt (retrospective)
+
+The student sent this exact prompt in the chat after the original implementations and CI runs. The comparison used the same recorded browser, timing and audit evidence. The original exchange above is retained to preserve chronology. This follow-up did not change either implementation or claim a student-local run.
+
+```text
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+```
+
+The assistant's follow-up answer, unedited:
+
+```text
+Both implementations achieved 8/8 on the same acceptance tests. The code-based implementation offers more direct control over validation, testing and source-level changes. Node-RED provides visual workflow configuration and an exportable JSON representation, although its execution depends on the Node-RED runtime.
+
+The measured implementation times were 57 seconds for the code-based version and 66 seconds for the low-code version. These AI-assisted timings do not establish a universal productivity advantage.
+
+Both implementations rejected the tested invalid and malicious inputs. However, dependency audits reported five findings for the code-based implementation and twenty-one for Node-RED. Production security cannot be established without reviewing these findings and access controls.
+
+I recommend the code-based implementation because its existing deterministic booking logic, 29 passing unit tests and Git-based source review provide a practical foundation for future maintenance.
+```
 
 ### 9.3 Its claims, checked
 
