@@ -1,0 +1,124 @@
+name: Week 12 evidence
+on:
+  push:
+    branches: [week-12]
+    paths: ['week-12/**', '.github/workflows/week-12.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Code setup (timed)
+        working-directory: week-12/app
+        run: |
+          start=$(date +%s)
+          npm ci --no-audit --no-fund
+          echo "CODE_SETUP_SECONDS=$(($(date +%s)-start))"
+      - name: Code unit tests and build (timed)
+        working-directory: week-12/app
+        run: |
+          start=$(date +%s)
+          npm test
+          npm run build
+          echo "CODE_UNIT_SECONDS=$(($(date +%s)-start))"
+      - name: Low-code setup (timed)
+        run: |
+          start=$(date +%s)
+          npm install --prefix /tmp/week12-nodered node-red@4.0.9 --no-audit --no-fund
+          echo "LOWCODE_SETUP_SECONDS=$(($(date +%s)-start))"
+          npm install --prefix /tmp/week12-browser playwright-core@1.51.1 --no-audit --no-fund
+      - name: Start both local builds
+        working-directory: week-12
+        run: |
+          mkdir -p evidence
+          (cd app && npm run dev -- --host 127.0.0.1 > /tmp/week12-code.log 2>&1) &
+          mkdir -p /tmp/week12-flow
+          cp lowcode/flows.json lowcode/settings.js /tmp/week12-flow/
+          /tmp/week12-nodered/node_modules/.bin/node-red --userDir /tmp/week12-flow --settings /tmp/week12-flow/settings.js /tmp/week12-flow/flows.json > /tmp/week12-lowcode.log 2>&1 &
+          for i in {1..30}; do curl -fsS --max-time 2 http://127.0.0.1:5173/ >/dev/null && break; sleep 1; done
+          for i in {1..30}; do curl -fsS --max-time 2 http://127.0.0.1:1880/availability >/dev/null && break; sleep 1; done
+          cat /tmp/week12-lowcode.log
+          curl -fsS --max-time 5 http://127.0.0.1:1880/availability >/dev/null
+      - name: Same T1-T8 and hostile inputs in both browsers
+        working-directory: week-12
+        run: node tests/browser-comparison.mjs
+      - name: Dependency audit (read only)
+        if: always()
+        working-directory: week-12
+        run: |
+          mkdir -p evidence
+          set +e
+          (cd app && npm audit --json) > evidence/code-audit.json
+          echo "CODE_AUDIT_EXIT=$?"
+          (cd /tmp/week12-nodered && npm audit --json) > evidence/lowcode-audit.json
+          echo "LOWCODE_AUDIT_EXIT=$?"
+          python - <<'PY'
+          import json
+          for p in ['code','lowcode']:
+              try:
+                  d=json.load(open('evidence/'+p+'-audit.json'))
+                  print(p, d.get('metadata',{}).get('vulnerabilities','audit unavailable'))
+              except Exception as e:
+                  print(p, 'audit unavailable', str(e))
+          PY
+      - name: Runtime diagnostic output
+        if: always()
+        run: |
+          cat /tmp/week12-code.log /tmp/week12-lowcode.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison-evidence
+          path: |
+            week-12/evidence/code-*.png
+            week-12/evidence/lowcode-*.png
+            week-12/evidence/browser-results.json
+            week-12/evidence/*-audit.json
+  persist-evidence:
+    needs: compare
+    if: success()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: week-12
+      - uses: actions/download-artifact@v4
+        with:
+          name: comparison-evidence
+          path: week-12/evidence
+      - name: Commit genuine screenshots and test output once
+        run: |
+          if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then echo 'Branch moved; keep run artifacts'; exit 0; fi
+          if git cat-file -e HEAD:week-12/evidence/browser-results.json 2>/dev/null; then echo "Existing committed evidence retained; fresh results in run artifacts"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add week-12/evidence/code-desktop.png week-12/evidence/code-narrow.png week-12/evidence/lowcode-form.png week-12/evidence/lowcode-editor.png week-12/evidence/browser-results.json week-12/evidence/code-audit.json week-12/evidence/lowcode-audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "week-12: record browser comparison and audit evidence"
+            git push origin HEAD:week-12
+          fi
+  course-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Original checker and declaration validator
+        working-directory: week-12
+        run: |
+          set +e
+          python tests/check_comparison.py
+          checker_status=$?
+          python tests/validate_submission.py
+          validator_status=$?
+          if [ "$checker_status" -ne 0 ] || [ "$validator_status" -ne 0 ]; then exit 1; fi

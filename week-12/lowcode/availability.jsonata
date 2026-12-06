@@ -1,0 +1,36 @@
+(
+  $clock := function($v) {
+    $type($v) != "string" ? -1 :
+    $exists($match($v, /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/)) ?
+      $number($substring($v,0,2))*60+$number($substring($v,3,2)) : -1
+  };
+  $duration := function($v) {
+    $type($v) != "string" ? -1 :
+    $exists($match($v,/^[0-9]+$/)) ?
+      ($digits := $replace($v,/^0+/,""); $digits="" ? 0 : $length($digits)>4 ? 10000 : $number($digits)) : -1
+  };
+  $s := $clock(payload.start);
+  $n := $clock(payload.now);
+  $d := $duration(payload.durationMinutes);
+  $e := $s+$d;
+  $blocked := payload.roomBlocked="yes";
+  $overlap := $count($filter(bookings,function($b){$s < $b.end and $e > $b.start})) > 0;
+  $code := ($s<0 or $n<0 or $d<=0 or $e>1440 or $not(payload.roomBlocked in ["yes","no"])) ? "invalid_time" :
+    $s<=$n ? "past_time" :
+    $d>120 ? "too_long" :
+    $blocked ? "room_blocked" :
+    $overlap ? "overlap" : "available";
+  $messages := {
+    "invalid_time":"Enter valid HH:MM times and a positive whole-minute duration ending by 24:00.",
+    "past_time":"Choose a start time later than the current time.",
+    "too_long":"A booking can last at most 120 minutes.",
+    "room_blocked":"Room A-101 is blocked.",
+    "overlap":"The requested interval overlaps an existing booking.",
+    "available":"Room A-101 is available for the requested interval."
+  };
+  {
+    "start":payload.start,"durationMinutes":payload.durationMinutes,"now":payload.now,
+    "blocked":$blocked,"bookings":bookings,
+    "isAvailable":$code="available","reasonCode":$code,"message":$lookup($messages,$code)
+  }
+)

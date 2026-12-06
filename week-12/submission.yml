@@ -1,0 +1,50 @@
+# week-12/submission.yml — measured facts; AI assistance disclosed.
+schema: 1
+week: "12"
+
+student:
+  name: "Zhanibek Alimkulov"
+  student_id: "24B031621"
+  github: "jonysama"
+
+assistant:
+  tool: "ChatGPT (web, GitHub editing connector)"
+  model: "GPT-6.2"
+
+project:
+  starting_point: week-11
+  baseline_commit: 0a614da3015f93e6a37bb71e3f3f0f73009d3e06
+  language: ts
+  lowcode_builder: "Node-RED 4.0.9"
+  lowcode_plan: "free (self-hosted Community runtime)"
+
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 6
+
+decision:
+  recommended: code-based
+
+checker:
+  pass: 18
+  fail: 0
+  error: 0
+  commit: 30835eb
+  known_fails: []
+
+review_findings:
+  - "T7: both forms returned available for 13:00 plus 60 minutes, touching B2 without overlap."
+  - "T8: the real browser observations show exactly the same B1 and B2 before and after seven checks."
+  - "T4: both forms rejected zero duration with invalid_time and isAvailable=false."
+  - "booking.ts: the original Week 11 core remains byte-identical; expanded unit suite passed 29 tests."
+  - "flows.json: actual Node-RED execution uses a fixed JSON array, JSONata and escaped template output."
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
