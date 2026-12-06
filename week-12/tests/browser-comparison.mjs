@@ -73,8 +73,15 @@ for (const build of own) {
       console.log(JSON.stringify({build:build.name,viewport}));
       assert.equal(viewport.scroll,viewport.width);
     } else {
+      await page.setViewportSize({width:1600,height:900});
       await page.goto('http://127.0.0.1:1880/red/',{waitUntil:'domcontentloaded'});
       await page.waitForTimeout(2500);
+      const welcome = page.locator('.red-ui-tourGuide-close, .red-ui-tour-guide-close, .ui-dialog-titlebar-close, .red-ui-tourGuide .red-ui-button');
+      const closeByTitle = page.getByRole('button',{name:'Close',exact:true});
+      if(await closeByTitle.count()) await closeByTitle.first().click({timeout:3000}).catch(()=>{});
+      else if(await welcome.count()) await welcome.first().click({timeout:3000}).catch(()=>{});
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(750);
       await page.screenshot({path:path.join(evidence,'lowcode-editor.png'),fullPage:true});
     }
   } catch(e) { failures++; console.error(build.name,String(e)); }
