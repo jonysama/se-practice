@@ -32,6 +32,10 @@ jobs:
       - name: Baseline build
         working-directory: baseline/sis-05/project
         run: npm run build
+      - name: Pattern decision checks
+        working-directory: sis-05/project
+        run: |
+          node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-name-pattern="AC[1-4]" --test-reporter=spec test/domain.test.mjs
       - name: Final install
         working-directory: sis-05/project
         run: npm ci --no-audit --no-fund
