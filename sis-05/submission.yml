@@ -32,11 +32,11 @@ decision:
   release: conditional
 
 checker:
-  pass: 22
-  fail: 1
+  pass: 23
+  fail: 0
   error: 0
-  commit: 9b724f2
-  known_fails: [L7]
+  commit: d846786
+  known_fails: []
 
 review_findings:
   - "R1: independent regression rejected NaN only after the current-time guard was added."

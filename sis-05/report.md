@@ -493,4 +493,4 @@ The following are actual conversation exchanges, summarized rather than invented
 
 | Check | Why it stays |
 | --- | --- |
-| None expected | The explicit student-supplied prompt and retrospective read-only answer are now recorded in §5.1. The timing and permission limitations remain disclosed even if the structural checker passes. |
+| None | GitHub Actions run 47685582594: 23 PASS, 0 FAIL, 0 ERROR. The timing and permission limitations of the retrospective review remain disclosed in §5.1. |
