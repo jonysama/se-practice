@@ -1,0 +1,34 @@
+2026-12-06T18:18:12.4507257Z [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+2026-12-06T18:18:12.4511677Z [2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+2026-12-06T18:18:12.6257607Z ##[group]Run npx --no-install tsc --noEmit
+2026-12-06T18:18:16.4698402Z [32m✓ built in 577ms[39m
+2026-12-06T18:18:16.6114253Z ✔ AC1: valid interval and duration boundaries (0.803643ms)
+2026-12-06T18:18:16.6126352Z ✔ AC2: blocked and overlapping rooms are unavailable; touching is allowed (0.131148ms)
+2026-12-06T18:18:16.6128886Z ✔ AC3: capacity and all required equipment (0.640983ms)
+2026-12-06T18:18:16.6130379Z ✔ AC4: selected room and input preservation (0.355982ms)
+2026-12-06T18:18:16.6205903Z ℹ tests 4
+2026-12-06T18:18:16.6226262Z ℹ suites 0
+2026-12-06T18:18:16.6229540Z ℹ pass 4
+2026-12-06T18:18:16.6251725Z ℹ fail 0
+2026-12-06T18:18:16.6252424Z ℹ cancelled 0
+2026-12-06T18:18:16.6253128Z ℹ skipped 0
+2026-12-06T18:18:16.6253584Z ℹ todo 0
+2026-12-06T18:18:16.6254180Z ℹ duration_ms 96.664033
+2026-12-06T18:18:18.5816467Z [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+2026-12-06T18:18:18.5821193Z [2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+2026-12-06T18:18:18.7250483Z ##[group]Run npx --no-install tsc --noEmit
+2026-12-06T18:18:22.1440926Z [32m✓ built in 584ms[39m
+2026-12-06T18:18:22.2906213Z ✔ AC1: valid interval and duration boundaries (1.120005ms)
+2026-12-06T18:18:22.2916149Z ✔ AC2: blocked and overlapping rooms are unavailable; touching is allowed (0.24255ms)
+2026-12-06T18:18:22.2925749Z ✔ AC3: capacity and all required equipment (1.261339ms)
+2026-12-06T18:18:22.2943703Z ✔ AC4: selected room and input preservation (0.569049ms)
+2026-12-06T18:18:22.2945005Z ✔ test_R1_invalid_current_time (0.314189ms)
+2026-12-06T18:18:22.2946344Z ✔ test_R2_invalid_attendee_count (0.191259ms)
+2026-12-06T18:18:22.3005665Z ℹ tests 6
+2026-12-06T18:18:22.3006788Z ℹ suites 0
+2026-12-06T18:18:22.3007752Z ℹ pass 6
+2026-12-06T18:18:22.3008427Z ℹ fail 0
+2026-12-06T18:18:22.3009100Z ℹ cancelled 0
+2026-12-06T18:18:22.3009671Z ℹ skipped 0
+2026-12-06T18:18:22.3010259Z ℹ todo 0
+2026-12-06T18:18:22.3010903Z ℹ duration_ms 101.23433

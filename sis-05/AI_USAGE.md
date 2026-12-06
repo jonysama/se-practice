@@ -1,35 +1,25 @@
 # AI Usage Disclosure — SIS #05
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
-
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | read-only risk review (Task 4) | none — "do not modify files" |
-| | | | |
-| | | | |
+| ChatGPT (web) | GPT-6.2 | Baseline inspection, candidate risk review, technical implementation, tests, report draft and revision of student-supplied reflection | project/AGENTS.md, project/README.md, project/src/booking.ts, project/src/filter.ts, project/test/domain.test.mjs, project/package.json, .github/workflows/sis-05.yml, report.md, AI_USAGE.md, submission.yml, evidence/ |
+| GitHub Actions | Not an AI model | Actual npm, TypeScript, Vite and Node checks | No committed source modifications |
 
-**The risk review ran in a mode where the assistant could not modify files, and `git status` showed
-no change afterwards:** yes / no
+**The risk review ran in a mode where the assistant could not modify files, and git status showed no change afterwards:** no — initial inspection used read-only calls, but no dedicated permission-disabled session or student git status evidence was recorded.
 
-**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** yes / no
+**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** no — assistant performed the documented checks; independent student verification pending.
 
-**Every change to `project/` was reviewed by me as a diff before I accepted it:** yes / no
-<!-- Name anything you accepted without reading. -->
+**Every change to project/ was reviewed by me as a diff before I accepted it:** no — assistant reviewed its own changes; student approval not yet recorded.
 
-**`AGENTS.md`: the assistant loaded it by itself / I pasted it / I did not use it with an assistant:**
-<!-- Say which. The brief asks you to disclose a pasted file. -->
+**AGENTS.md:** assistant authored and inspected it through GitHub; not auto-loaded or pasted by the student.
 
-**The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement,
-written by me:** yes / no
+**The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement, written by me:** no — technical judgements and reflection revision were AI-assisted. Original reflection draft supplied by student.
 
-**Every output in report.md was pasted from a real run, unedited:** yes / no
+**Every output in report.md was pasted from a real run, unedited:** yes — selected unedited excerpts of actual Node and GitHub Actions output, explicitly labelled as excerpts.
 
-**No real credentials, confidential data or personal data are anywhere in `sis-05/`:** yes / no
+**No real credentials, confidential data or personal data are anywhere in sis-05/:** no real project secrets or real room/user data observed; required student identification in report and declaration only. No exhaustive scan was performed.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Anything I accepted from the AI without fully understanding it:** student understanding and acceptance have not been confirmed; review required before submission.
 
-Signed: <your name>
-Date:
+Signed: pending student review
+Date: 6 December 2026
