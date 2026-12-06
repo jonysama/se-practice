@@ -1,0 +1,158 @@
+[
+  {
+    "id": "12c0000000000001",
+    "type": "tab",
+    "label": "Smart Campus Week 12",
+    "disabled": false,
+    "info": "One contract. HTTP form → immutable fixtures → JSONata rules → escaped Mustache output."
+  },
+  {
+    "id": "12c0000000000002",
+    "type": "http in",
+    "z": "12c0000000000001",
+    "name": "Open checker",
+    "x": 120,
+    "y": 80,
+    "wires": [
+      [
+        "12c0000000000004"
+      ]
+    ],
+    "url": "/availability",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "12c0000000000003",
+    "type": "http in",
+    "z": "12c0000000000001",
+    "name": "Submit four inputs",
+    "x": 130,
+    "y": 160,
+    "wires": [
+      [
+        "12c0000000000005"
+      ]
+    ],
+    "url": "/availability",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "12c0000000000004",
+    "type": "change",
+    "z": "12c0000000000001",
+    "name": "Initial form inputs",
+    "x": 340,
+    "y": 80,
+    "wires": [
+      [
+        "12c0000000000005"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"start\":\"11:30\",\"durationMinutes\":\"60\",\"now\":\"09:00\",\"roomBlocked\":\"no\"}",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "12c0000000000005",
+    "type": "change",
+    "z": "12c0000000000001",
+    "name": "Fixed bookings B1 + B2",
+    "x": 570,
+    "y": 120,
+    "wires": [
+      [
+        "12c0000000000006"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "bookings",
+        "pt": "msg",
+        "to": "[{\"id\":\"B1\",\"start\":600,\"end\":660,\"label\":\"10:00–11:00\"},{\"id\":\"B2\",\"start\":840,\"end\":900,\"label\":\"14:00–15:00\"}]",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "12c0000000000006",
+    "type": "change",
+    "z": "12c0000000000001",
+    "name": "Ordered availability rules (JSONata)",
+    "x": 850,
+    "y": 120,
+    "wires": [
+      [
+        "12c0000000000007"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "(\n  $clock := function($v) {\n    $type($v) != \"string\" ? -1 :\n    $exists($match($v, /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/)) ?\n      $number($substring($v,0,2))*60+$number($substring($v,3,2)) : -1\n  };\n  $duration := function($v) {\n    $type($v) != \"string\" ? -1 :\n    $exists($match($v,/^[0-9]+$/)) ?\n      ($digits := $replace($v,/^0+/,\"\"); $digits=\"\" ? 0 : $length($digits)>4 ? 10000 : $number($digits)) : -1\n  };\n  $s := $clock(payload.start);\n  $n := $clock(payload.now);\n  $d := $duration(payload.durationMinutes);\n  $e := $s+$d;\n  $blocked := payload.roomBlocked=\"yes\";\n  $overlap := $count($filter(bookings,function($b){$s < $b.end and $e > $b.start})) > 0;\n  $code := ($s<0 or $n<0 or $d<=0 or $e>1440 or $not(payload.roomBlocked in [\"yes\",\"no\"])) ? \"invalid_time\" :\n    $s<=$n ? \"past_time\" :\n    $d>120 ? \"too_long\" :\n    $blocked ? \"room_blocked\" :\n    $overlap ? \"overlap\" : \"available\";\n  $messages := {\n    \"invalid_time\":\"Enter valid HH:MM times and a positive whole-minute duration ending by 24:00.\",\n    \"past_time\":\"Choose a start time later than the current time.\",\n    \"too_long\":\"A booking can last at most 120 minutes.\",\n    \"room_blocked\":\"Room A-101 is blocked.\",\n    \"overlap\":\"The requested interval overlaps an existing booking.\",\n    \"available\":\"Room A-101 is available for the requested interval.\"\n  };\n  {\n    \"start\":payload.start,\"durationMinutes\":payload.durationMinutes,\"now\":payload.now,\n    \"blocked\":$blocked,\"bookings\":bookings,\n    \"isAvailable\":$code=\"available\",\"reasonCode\":$code,\"message\":$lookup($messages,$code)\n  }\n)",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "12c0000000000007",
+    "type": "template",
+    "z": "12c0000000000001",
+    "name": "Escaped form + decision",
+    "x": 840,
+    "y": 200,
+    "wires": [
+      [
+        "12c0000000000008"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "html",
+    "syntax": "mustache",
+    "template": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Smart Campus · Node-RED</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#eef4f2;color:#182d2b;font:16px system-ui,sans-serif}main{max-width:720px;margin:28px auto;padding:28px;border:1px solid #cbdcd7;border-radius:12px;background:white}.tag{font-size:12px;color:#536b63;letter-spacing:.1em;font-weight:700}h1{margin:8px 0}p{line-height:1.45}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:6px;font-weight:600;font-size:14px}input,select{width:100%;padding:10px;border:1px solid #afc0ba;border-radius:5px;font:inherit}button{margin-top:16px;padding:12px 18px;color:white;background:#276256;border:0;border-radius:6px;font-weight:700}.result{margin-top:20px;padding:16px;background:#edf7f2;border:1px solid #a4c8ba;border-radius:8px}code{overflow-wrap:anywhere}li{margin:8px 0}@media(max-width:480px){main{margin:8px;padding:16px}.row{grid-template-columns:1fr}}\n</style></head><body><main><span class=\"tag\">SMART CAMPUS · NODE-RED FLOW</span><h1>Room A-101 availability</h1><p>One fictional room, two fixed bookings, no reservation is created.</p>\n<form action=\"/availability\" method=\"post\">\n<div class=\"row\"><label for=\"start\">Start (HH:MM)<input id=\"start\" name=\"start\" value=\"{{payload.start}}\"></label>\n<label for=\"durationMinutes\">Duration (minutes)<input id=\"durationMinutes\" name=\"durationMinutes\" value=\"{{payload.durationMinutes}}\" inputmode=\"numeric\"></label>\n<label for=\"now\">Current time (HH:MM)<input id=\"now\" name=\"now\" value=\"{{payload.now}}\"></label>\n<label for=\"roomBlocked\">Room blocked<select id=\"roomBlocked\" name=\"roomBlocked\"><option value=\"no\" {{^payload.blocked}}selected{{/payload.blocked}}>No</option><option value=\"yes\" {{#payload.blocked}}selected{{/payload.blocked}}>Yes</option></select></label></div>\n<button type=\"submit\">Check availability</button></form>\n<section class=\"result\" aria-label=\"Availability result\"><h2>{{#payload.isAvailable}}Available{{/payload.isAvailable}}{{^payload.isAvailable}}Unavailable{{/payload.isAvailable}}</h2>\n<p>isAvailable: <strong id=\"isAvailable\">{{payload.isAvailable}}</strong></p><p>reasonCode: <code id=\"reasonCode\">{{payload.reasonCode}}</code></p><p id=\"message\">{{payload.message}}</p></section>\n<h2>Existing bookings</h2><ul id=\"bookings\">{{#payload.bookings}}<li>{{id}} {{label}}</li>{{/payload.bookings}}</ul></main></body></html>",
+    "output": "str"
+  },
+  {
+    "id": "12c0000000000008",
+    "type": "http response",
+    "z": "12c0000000000001",
+    "name": "Local response",
+    "x": 1060,
+    "y": 200,
+    "wires": [],
+    "statusCode": "200",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "X-Content-Type-Options": "nosniff"
+    }
+  }
+]
