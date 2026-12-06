@@ -56,5 +56,9 @@ jobs:
         run: |
           git archive HEAD sis-05 | tar -x -C "$RUNNER_TEMP"
           cd "$RUNNER_TEMP/sis-05"
+          set +e
           python tests/check_sis.py
+          checker_status=$?
           python tests/validate_submission.py
+          validator_status=$?
+          if [ "$checker_status" -ne 0 ] || [ "$validator_status" -ne 0 ]; then exit 1; fi

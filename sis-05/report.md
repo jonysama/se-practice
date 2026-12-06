@@ -291,6 +291,24 @@ index 7d9a41f..3479741 100644
 ```
 
 
+
+The forward patch only adds a guard; the following actual `git diff -R` output from the byte-matched local source copy shows the corresponding rollback. It is a preview, not an executed rollback.
+
+```diff
+diff --git b/sis-05/project/src/booking.ts a/sis-05/project/src/booking.ts
+index 3479741..7d9a41f 100644
+--- b/sis-05/project/src/booking.ts
++++ a/sis-05/project/src/booking.ts
+@@ -3,7 +3,6 @@
+ type CanBookArgs = { start: number; end: number; now: number; blocked: boolean; bookings: { start: number; end: number }[]; };
+ 
+ export function canBook({ start, end, now, blocked, bookings }: CanBookArgs): boolean {
+-  if (!Number.isInteger(now) || now < 0 || now >= 1440) return false;
+   if (!(0 <= start && start < end && end <= 1440)) return false;
+   if (start <= now) return false;
+   if (end - start > 120) return false;
+```
+
 ### 8.2 The second mitigation
 
 **Risk:** R2
@@ -339,6 +357,24 @@ index 9eb50ea..a84c2c3 100644
      for (const eq of criteria.equipment) {
 ```
 
+
+
+The forward patch only adds a guard; the following actual `git diff -R` output from the byte-matched local source copy shows the corresponding rollback. It is a preview, not an executed rollback.
+
+```diff
+diff --git b/sis-05/project/src/filter.ts a/sis-05/project/src/filter.ts
+index a84c2c3..9eb50ea 100644
+--- b/sis-05/project/src/filter.ts
++++ a/sis-05/project/src/filter.ts
+@@ -1,7 +1,6 @@
+ ﻿import type { Room } from './rooms';
+ 
+ export function filterRooms(rooms: Room[], criteria: { attendees: number; equipment: string[] }): Room[] {
+-  if (!Number.isInteger(criteria.attendees) || criteria.attendees < 1) return [];
+   return rooms.filter(room => {
+     if (room.capacity < criteria.attendees) return false;
+     for (const eq of criteria.equipment) {
+```
 
 ### 8.3 The final checks
 
