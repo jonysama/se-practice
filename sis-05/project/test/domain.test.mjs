@@ -41,3 +41,10 @@ test('test_R1_invalid_current_time', () => {
   }
   assert.equal(canBook({ ...request, now: 0 }), true);
 });
+
+test('test_R2_invalid_attendee_count', () => {
+  for (const attendees of [0, -1, NaN, 1.5, Infinity]) {
+    assert.deepEqual(filterRooms(rooms, { attendees, equipment: [] }), [], `attendees=${attendees}`);
+  }
+  assert.equal(filterRooms(rooms, { attendees: 1, equipment: [] }).length, 3);
+});
