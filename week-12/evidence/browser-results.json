@@ -1,0 +1,260 @@
+[
+  {
+    "build": "code",
+    "id": "T1",
+    "expected": "available",
+    "observed": {
+      "reasonCode": "available",
+      "isAvailable": "true",
+      "message": "Room A-101 is available for the requested interval."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T2",
+    "expected": "overlap",
+    "observed": {
+      "reasonCode": "overlap",
+      "isAvailable": "false",
+      "message": "The requested interval overlaps an existing booking."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T3",
+    "expected": "room_blocked",
+    "observed": {
+      "reasonCode": "room_blocked",
+      "isAvailable": "false",
+      "message": "Room A-101 is blocked."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T4",
+    "expected": "invalid_time",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T5",
+    "expected": "too_long",
+    "observed": {
+      "reasonCode": "too_long",
+      "isAvailable": "false",
+      "message": "A booking can last at most 120 minutes."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T6",
+    "expected": "past_time",
+    "observed": {
+      "reasonCode": "past_time",
+      "isAvailable": "false",
+      "message": "Choose a start time later than the current time."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T7",
+    "expected": "available",
+    "observed": {
+      "reasonCode": "available",
+      "isAvailable": "true",
+      "message": "Room A-101 is available for the requested interval."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T8",
+    "expected": "unchanged",
+    "observed": {
+      "before": [
+        "B1 10:00–11:00",
+        "B2 14:00–15:00"
+      ],
+      "after": [
+        "B1 10:00–11:00",
+        "B2 14:00–15:00"
+      ]
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "abc",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "-5",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "<img src=x onerror=alert(1)>",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T1",
+    "expected": "available",
+    "observed": {
+      "reasonCode": "available",
+      "isAvailable": "true",
+      "message": "Room A-101 is available for the requested interval."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T2",
+    "expected": "overlap",
+    "observed": {
+      "reasonCode": "overlap",
+      "isAvailable": "false",
+      "message": "The requested interval overlaps an existing booking."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T3",
+    "expected": "room_blocked",
+    "observed": {
+      "reasonCode": "room_blocked",
+      "isAvailable": "false",
+      "message": "Room A-101 is blocked."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T4",
+    "expected": "invalid_time",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T5",
+    "expected": "too_long",
+    "observed": {
+      "reasonCode": "too_long",
+      "isAvailable": "false",
+      "message": "A booking can last at most 120 minutes."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T6",
+    "expected": "past_time",
+    "observed": {
+      "reasonCode": "past_time",
+      "isAvailable": "false",
+      "message": "Choose a start time later than the current time."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T7",
+    "expected": "available",
+    "observed": {
+      "reasonCode": "available",
+      "isAvailable": "true",
+      "message": "Room A-101 is available for the requested interval."
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T8",
+    "expected": "unchanged",
+    "observed": {
+      "before": [
+        "B1 10:00–11:00",
+        "B2 14:00–15:00"
+      ],
+      "after": [
+        "B1 10:00–11:00",
+        "B2 14:00–15:00"
+      ]
+    },
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "abc",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "-5",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "<img src=x onerror=alert(1)>",
+    "observed": {
+      "reasonCode": "invalid_time",
+      "isAvailable": "false",
+      "message": "Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."
+    },
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  }
+]
