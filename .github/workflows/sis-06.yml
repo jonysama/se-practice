@@ -1,0 +1,113 @@
+name: SIS 06 verification
+on:
+  push:
+    branches: [sis-06]
+    paths: ['sis-06/**', '.github/workflows/sis-06.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      final: ${{ steps.phase.outputs.final }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Code setup and unit tests
+        working-directory: sis-06
+        run: |
+          mkdir -p evidence
+          start=$(date +%s)
+          node --version
+          python3 --version
+          google-chrome --version
+          echo "CODE_SETUP_SECONDS=$(($(date +%s)-start))"
+          start=$(date +%s)
+          node --test code/checks/estimate.test.mjs
+          echo "CODE_UNIT_SECONDS=$(($(date +%s)-start))"
+      - name: Low-code setup
+        run: |
+          start=$(date +%s)
+          npm install --prefix /tmp/paperdesk-nodered node-red@4.0.9 --no-audit --no-fund
+          echo "LOWCODE_SETUP_SECONDS=$(($(date +%s)-start))"
+          npm install --prefix /tmp/paperdesk-browser playwright-core@1.51.1 --no-audit --no-fund
+      - name: Start local applications
+        working-directory: sis-06
+        run: |
+          if [ -f code/serve.py ]; then (cd code && python3 serve.py > /tmp/paper-code.log 2>&1) &
+          else (cd code && python3 -m http.server 5173 --bind 127.0.0.1 > /tmp/paper-code.log 2>&1) & fi
+          mkdir -p /tmp/paperdesk-flow
+          cp lowcode/flows.json lowcode/settings.js /tmp/paperdesk-flow/
+          /tmp/paperdesk-nodered/node_modules/.bin/node-red --userDir /tmp/paperdesk-flow --settings /tmp/paperdesk-flow/settings.js /tmp/paperdesk-flow/flows.json > /tmp/paper-low.log 2>&1 &
+          for i in {1..30}; do curl -fsS --max-time 2 http://127.0.0.1:5173/ >/dev/null && break; sleep 1; done
+          for i in {1..30}; do curl -fsS --max-time 2 http://127.0.0.1:1880/estimate >/dev/null && break; sleep 1; done
+          curl -fsS --max-time 5 http://127.0.0.1:1880/estimate >/dev/null
+      - name: Identical browser tests and local security checks
+        working-directory: sis-06
+        run: node tests/browser-comparison.mjs
+      - name: Dependency review and source inspection
+        working-directory: sis-06
+        if: always()
+        run: |
+          mkdir -p evidence
+          set +e
+          (cd /tmp/paperdesk-nodered && npm audit --json) > evidence/lowcode-audit.json
+          echo "LOWCODE_AUDIT_EXIT=$?"
+          python3 - <<'PY'
+          import json
+          d=json.load(open('evidence/lowcode-audit.json'))
+          print('LOWCODE_AUDIT',d.get('metadata',{}).get('vulnerabilities','unavailable'))
+          PY
+          grep -nE 'innerHTML|eval\(|textContent|form-action|uiHost|credentialSecret' code/*.mjs lowcode/settings.js lowcode/flows.json || true
+          find code -maxdepth 1 -type f -name '*lock*' -o -name 'package.json'
+          cat /tmp/paper-low.log | tail -15
+      - id: phase
+        run: |
+          if [ -f sis-06/code/security_headers.py ]; then echo 'final=yes' >> "$GITHUB_OUTPUT"; else echo 'final=no' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sis06-evidence
+          path: sis-06/evidence/
+  persist:
+    needs: run
+    if: needs.run.outputs.final == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sis-06
+      - uses: actions/download-artifact@v4
+        with:
+          name: sis06-evidence
+          path: sis-06/evidence
+      - name: Commit genuine evidence
+        run: |
+          if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then echo "Branch advanced"; exit 0; fi
+          if git cat-file -e HEAD:sis-06/evidence/browser-results.json 2>/dev/null; then echo "Evidence already committed"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sis-06/evidence/
+          git commit -m "sis-06: record actual browser screenshots and test evidence"
+          git push origin HEAD:sis-06
+  course:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Original checker and validator
+        working-directory: sis-06
+        run: |
+          set +e
+          python tests/check_sis.py
+          python tests/check_sis.py --json
+          a=$?
+          python tests/validate_submission.py
+          b=$?
+          if [ "$a" -ne 0 ] || [ "$b" -ne 0 ]; then exit 1; fi
