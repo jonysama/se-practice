@@ -1,0 +1,77 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/scratch/ea5017ed39a6/w13/week-13/app
+
+ ✓ src/booking.test.ts (2 tests) 5ms
+stdout | src/availability.test.ts > Week 12 common contract > T1
+T1 {"isAvailable":true,"reasonCode":"available","message":"Room A-101 is available for the requested interval."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T2
+T2 {"isAvailable":false,"reasonCode":"overlap","message":"The requested interval overlaps an existing booking."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T3
+T3 {"isAvailable":false,"reasonCode":"room_blocked","message":"Room A-101 is blocked."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T4
+T4 {"isAvailable":false,"reasonCode":"invalid_time","message":"Enter valid HH:MM times and a positive whole-minute duration ending by 24:00."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T5
+T5 {"isAvailable":false,"reasonCode":"too_long","message":"A booking can last at most 120 minutes."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T6
+T6 {"isAvailable":false,"reasonCode":"past_time","message":"Choose a start time later than the current time."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T7
+T7 {"isAvailable":true,"reasonCode":"available","message":"Room A-101 is available for the requested interval."}
+
+stdout | src/availability.test.ts > Week 12 common contract > T8 preserves both bookings after the same seven checks
+T8 unchanged [{"id":"B1","start":600,"end":660,"label":"10:00–11:00"},{"id":"B2","start":840,"end":900,"label":"14:00–15:00"}]
+
+ ✓ src/explain.test.ts (12 tests) 18ms
+ ❯ src/availability.test.ts (16 tests | 1 failed) 26ms
+   ✓ Week 12 common contract > T1 3ms
+   ✓ Week 12 common contract > T2 0ms
+   ✓ Week 12 common contract > T3 0ms
+   ✓ Week 12 common contract > T4 0ms
+   ✓ Week 12 common contract > T5 0ms
+   ✓ Week 12 common contract > T6 0ms
+   ✓ Week 12 common contract > T7 0ms
+   ✓ Week 12 common contract > T8 preserves both bookings after the same seven checks 2ms
+   ✓ Week 12 common contract > rejects invalid duration abc 0ms
+   ✓ Week 12 common contract > rejects invalid duration -5 0ms
+   ✓ Week 12 common contract > rejects invalid duration <img src=x onerror=alert(1)> 0ms
+   ✓ Week 12 common contract > rejects invalid duration 1.5 0ms
+   ✓ Week 12 common contract > rejects invalid duration Infinity 0ms
+   ✓ Week 12 common contract > rejects invalid duration  0ms
+   ✓ Week 12 common contract > prioritizes invalid time, then past time, then length, then blocked 1ms
+   × C3 gives actionable feedback for 121 minutes while C2 accepts 120 15ms
+     → expected 'A booking can last at most 120 minute…' to be 'You requested 121 minutes. Choose 120…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/availability.test.ts > C3 gives actionable feedback for 121 minutes while C2 accepts 120
+AssertionError: expected 'A booking can last at most 120 minute…' to be 'You requested 121 minutes. Choose 120…' // Object.is equality
+
+Expected: "You requested 121 minutes. Choose 120 minutes or less."
+Received: "A booking can last at most 120 minutes."
+
+ ❯ src/availability.test.ts:47:26
+     45|   expect(result.reasonCode).toBe('too_long');
+     46|   expect(result.isAvailable).toBe(false);
+     47|   expect(result.message).toBe('You requested 121 minutes. Choose 120 m…
+       |                          ^
+     48|   expect(checkAvailability({ ...base, durationMinutes: '120' }).reason…
+     49| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 29 passed (30)
+   Start at  20:23:28
+   Duration  737ms (transform 248ms, setup 0ms, collect 365ms, tests 48ms, environment 1ms, prepare 392ms)
+

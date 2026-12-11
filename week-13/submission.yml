@@ -1,0 +1,41 @@
+schema: 1
+week: "13"
+
+student:
+  name: Zhanibek Alimkulov
+  student_id: 24B031621
+  github: jonysama
+assistant:
+  tool: OpenAI Codex
+  model: GPT-6
+project:
+  starting_point: week-12
+  baseline_commit: 6d0e6b5
+  language: ts
+workflow:
+  issues: [18, 19]
+  pull_request: 20
+  reviewer:
+  reviewed_pr:
+  decision: no-merge
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 3
+checker:
+  pass: 15
+  fail: 6
+  error: 0
+  commit: 9a5fcbd
+  known_fails: [A1, E3, L1, L7, L8, L13]
+review_findings:
+  - C2 remained available at 120 minutes before and after the change.
+  - C3 retained too_long and now identifies the entered duration and the correction.
+  - C3 exposes the gap in availability.test.ts because the earlier test accepted any nonempty message.
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
