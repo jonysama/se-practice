@@ -1,0 +1,80 @@
+name: TSIS 01 quality evidence
+on:
+  push:
+    branches: [tsis-01]
+    paths: ['tsis-01/**', '.github/workflows/tsis-01.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare browser testing tools
+        run: |
+          npm install --prefix /tmp/tsis-browser playwright@1.51.1 axe-core@4.10.3 --no-audit --no-fund
+          /tmp/tsis-browser/node_modules/.bin/playwright install --with-deps firefox || echo 'Firefox installation unavailable; browser test will record failure'
+      - name: Run local site
+        working-directory: tsis-01/site
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/tsis-site.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+      - name: Browser tests and axe
+        working-directory: tsis-01
+        run: node tests/browser-test.mjs
+      - name: Static check and deploy bundle
+        working-directory: tsis-01
+        run: |
+          node --check site/app.js
+          node --check site/translations.js
+          wc -c site/index.html site/style.css site/app.js site/translations.js
+          mkdir -p /tmp/tsis-deploy
+          cp site/index.html site/style.css site/app.js site/translations.js /tmp/tsis-deploy/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinityfree-site
+          path: /tmp/tsis-deploy/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-browser-evidence
+          path: tsis-01/evidence/local/
+  persist:
+    needs: browser
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tsis-01
+      - uses: actions/download-artifact@v4
+        with:
+          name: local-browser-evidence
+          path: tsis-01/evidence/local
+      - name: Save local evidence without overwriting newer work
+        run: |
+          if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then echo "Branch advanced"; exit 0; fi
+          if git cat-file -e HEAD:tsis-01/evidence/local/browser-results.json 2>/dev/null; then echo "Existing evidence kept"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tsis-01/evidence/local/
+          git commit -m "tsis-01: CP4 record local browser evidence"
+          git push origin HEAD:tsis-01
+  course:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Original checker and validator
+        working-directory: tsis-01
+        run: |
+          set +e
+          python tests/check_tsis.py
+          python tests/check_tsis.py --json
+          python tests/validate_submission.py

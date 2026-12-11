@@ -1,0 +1,12 @@
+@startuml
+component "index.html\nSemantic sections" as HTML
+component "style.css\nResponsive layout" as CSS
+component "app.js\nLanguage and filter controller" as APP
+component "translations.js\nKK RU EN dictionaries" as T
+component "Browser DOM" as DOM
+HTML --> CSS
+HTML --> APP
+APP --> T
+APP --> DOM
+HTML --> DOM
+@enduml

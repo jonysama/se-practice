@@ -1,0 +1,57 @@
+name: TSIS public launch verification
+on:
+  push:
+    branches: [tsis-01]
+    paths: ['.github/workflows/tsis-launch.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare browser
+        run: |
+          npm install --prefix /tmp/tsis-browser playwright@1.51.1 axe-core@4.10.3 --no-audit --no-fund
+          /tmp/tsis-browser/node_modules/.bin/playwright install --with-deps firefox || true
+      - name: Verify deployed site
+        working-directory: tsis-01
+        env:
+          SITE_URL: https://zhanibek-portfolio.gt.tc/
+        run: |
+          curl -IL --max-time 20 "$SITE_URL" || true
+          node tests/browser-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-launch-evidence
+          path: |
+            tsis-01/evidence/*.png
+            tsis-01/evidence/browser-results.json
+            tsis-01/evidence/axe.json
+  persist:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tsis-01
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-launch-evidence
+          path: tsis-01/evidence
+      - name: Save actual public evidence
+        run: |
+          if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tsis-01/evidence
+          if ! git diff --cached --quiet; then git commit -m "tsis-01: CP5 record actual public browser evidence"; git push origin HEAD:tsis-01; fi

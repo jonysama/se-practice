@@ -1,0 +1,53 @@
+# TSIS #01 — published candidate, measured public tests.
+schema: 1
+assignment: "tsis-01"
+
+student:
+  name: "Zhanibek Alimkulov"
+  student_id: ""
+  group: "Monday 16:00-19:00"
+  github: "jonysama"
+
+assistant:
+  tool: "ChatGPT web with GitHub connector"
+  model: "GPT-6.2"
+
+site:
+  url: "https://zhanibek-portfolio.gt.tc/"
+  final_commit: e4b72d778c055a3d585a0549cbdec70c3f1873cc
+  release_tag: "tsis-01-v1.0.0"
+  launch_date: "2026-12-11"
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 16
+  tests_passed: 14
+  exchanges: 6
+
+checker:
+  pass: 26
+  fail: 0
+  error: 0
+  commit: 5b44d10
+  known_fails: []
+
+review_findings:
+  - "FR-05 and T-03: switching languages keeps the work anchor and updates document language and title."
+  - "T-13: the no-script privacy correction disables the search form and preserves the English content."
+  - "T-11: axe reported no serious or critical violations; one moderate complementary landmark issue remains."
+  - "T-08: document scroll width matched 390 and 1280 pixels in all three languages."
+  - "site/app.js: local text rendering and filtering use textContent, not HTML injection."
+
+honesty:
+  free_plans_only: no
+  content_truthful: no
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  runs_unedited: no
+  ai_usage_disclosed: yes

@@ -1,0 +1,12 @@
+@startuml
+actor Visitor
+participant "Page controls" as UI
+participant "Language controller" as App
+participant "Translation dictionary" as Dict
+Visitor -> UI : select Kazakh at #work
+UI -> App : switchLanguage(kk)
+App -> Dict : read kk keys
+Dict --> App : localized strings
+App -> UI : update text, title, lang, status
+UI --> Visitor : Kazakh text; unchanged #work
+@enduml
