@@ -28,39 +28,34 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 User, problem, feature and scope
 
-<!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
-     and what is out of scope. Write below this line -->
+A student society is preparing a small run of flyers. Its volunteers usually know how many copies they want, but they buy paper by the sheet. One extra copy can require another full sheet. A volunteer also needs to know when the printer is unavailable before treating a paper estimate as actionable. The feature answers one question: how many single-sided A4 sheets should the volunteer set aside for this run?
+
+The volunteer enters the number of flyers, selects a finished size and supplies the printer status for this demonstration. Two A5 flyers or four A6 flyers fit on one sheet. Any partially used sheet counts as a whole sheet. An invalid request must explain which field to correct. An offline printer must produce a failure message even when the size and quantity are valid. The result is an estimate for one request. Repeating it neither creates a job nor adds to an inventory total. The two builds use the same fictional printer status and do not need an account, a network printer or a price list.
 
 ### 2.2 Acceptance criteria
 
-Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
-and one `failure`.
-
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | Round the required number of A4 sheets up. | normal | T1 and T7 leave one unfilled sheet. |
+| AC2 | Accept 1 and 500; reject other quantities outside this range and noncanonical integer text. | invalid | T2–T6 and T9. |
+| AC3 | Validate size and status in that order after quantity. | invalid | T10 and T11. |
+| AC4 | Return offline feedback with no sheet estimate for a valid offline request. | failure | T8. |
+| AC5 | Repeated estimates return identical output and create no job. | normal | Run T7 twice without restarting. |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
-
-Example data, at least three rows:
+| Inputs (types, allowed ranges) | Quantity as canonical ASCII digits 1–500; size exactly A5 or A6; status exactly Ready or Offline. |
+| Outputs | One text field: N sheet / N sheets, or one explanatory message. |
+| Rules | Check quantity, size and status, then handle Offline. For Ready, divide by two or four and round up. No persistent state. |
+| Error feedback | Use the exact messages in the test table. |
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
-
----
+| 1 | 5 / A5 / Ready | 3 sheets |
+| 2 | 0 / A5 / Ready | Enter a quantity from 1 to 500. |
+| 3 | 12 / A5 / Offline | Printer offline. Try again later. |
 
 ## 3. Task 2 — code-based implementation
 
@@ -137,22 +132,19 @@ How each part of the contract (§2.3) is configured in the builder.
 
 ## 5. Task 4 — common test suite
 
-At least eight cases, T1–T8, written **before** either version was built. **Category:** `normal`,
-`boundary`, `invalid`, `repeated`, `error`, every one at least once. **Verdict:** `PASS`, `FAIL`,
-`SIMULATED` or `NOT RUN`. A simulated result is never `PASS`.
-
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
-
----
+| T1 | normal | 5 / A5 / Ready | 3 sheets | Pending | NOT RUN | Pending | NOT RUN |
+| T2 | boundary | 1 / A6 / Ready | 1 sheet | Pending | NOT RUN | Pending | NOT RUN |
+| T3 | boundary | 500 / A5 / Ready | 250 sheets | Pending | NOT RUN | Pending | NOT RUN |
+| T4 | invalid | 0 / A5 / Ready | Enter a quantity from 1 to 500. | Pending | NOT RUN | Pending | NOT RUN |
+| T5 | invalid | 501 / A6 / Ready | Enter a quantity from 1 to 500. | Pending | NOT RUN | Pending | NOT RUN |
+| T6 | invalid | 2.5 / A5 / Ready | Enter a quantity from 1 to 500. | Pending | NOT RUN | Pending | NOT RUN |
+| T7 | repeated | 9 / A6 / Ready twice | 3 sheets | Pending | NOT RUN | Pending | NOT RUN |
+| T8 | error | 12 / A5 / Offline | Printer offline. Try again later. | Pending | NOT RUN | Pending | NOT RUN |
+| T9 | invalid | (empty) / A5 / Ready | Enter a quantity from 1 to 500. | Pending | NOT RUN | Pending | NOT RUN |
+| T10 | invalid | 12 / A3 / Ready | Choose A5 or A6. | Pending | NOT RUN | Pending | NOT RUN |
+| T11 | invalid | 12 / A5 / Unknown | Choose Ready or Offline. | Pending | NOT RUN | Pending | NOT RUN |
 
 ## 6. Task 5 — agentic code review
 
