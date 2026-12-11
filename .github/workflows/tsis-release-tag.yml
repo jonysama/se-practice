@@ -1,0 +1,18 @@
+name: TSIS release tag
+on:
+  push:
+    branches: [tsis-01]
+    paths: ['.github/workflows/tsis-release-tag.yml']
+permissions:
+  contents: write
+jobs:
+  release-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag published source after public verification
+        run: |
+          git tag tsis-01-v1.0.0 e4b72d778c055a3d585a0549cbdec70c3f1873cc
+          git push origin refs/tags/tsis-01-v1.0.0

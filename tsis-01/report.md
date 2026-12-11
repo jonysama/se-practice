@@ -17,7 +17,7 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 | Exact model | GPT-6.2 |
 | Stack | Semantic HTML, CSS, vanilla JavaScript; no runtime framework |
 | Languages of the site | Kazakh (kk), Russian (ru), English (en) |
-| Hosting | InfinityFree free subdomain required; owner account and URL pending |
+| Hosting | InfinityFree free subdomain: https://zhanibek-portfolio.gt.tc/; owner uploaded the four public files |
 
 
 ## 2. Task 1 — requirements baseline and Agile plan
@@ -83,7 +83,7 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 | Define public profile and content boundaries | US-01 FR-01 FR-08 | must | 1 | requirements frozen |
 | Design single-page navigation and layout | US-02 FR-02 NFR-01 | must | 1 | implemented; local tests passed |
 | Implement localized content and filter | US-03 US-04 FR-04 FR-05 FR-06 | must | 1 | planned |
-| Accessibility, mobile and source review | US-05 NFR-03 NFR-07 | must | 2 | local quality complete; owner review and deployment pending |
+| Accessibility, mobile and source review | US-05 NFR-03 NFR-07 | must | 2 | local quality complete; deployed; owner review pending |
 | Privacy, deployment and evidence | US-06 FR-07 NFR-04 NFR-05 | must | 2 | planned |
 
 ### 2.5 Checkpoints
@@ -94,7 +94,7 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 | CP2 Design | 11 December 2026 | 63e1342 | — | sitemap, wireframes and both editable UML diagrams before implementation |
 | CP3 Prototype | 11 December 2026 | 62a172c | — | original usable generated source, unchanged |
 | CP4 Quality | 11 December 2026 | 5e95f04 | — | accessibility labels, fallback privacy fix, 15 browser checks and local screenshot evidence |
-| CP5 Launch | pending | pending | — | public hosting and deployed tests |
+| CP5 Launch | 11 December 2026 | a7650d3 | — | owner published to free InfinityFree domain; genuine HTTPS browser evidence and hosting limitations recorded |
 
 
 ## 3. Task 2 — content, privacy and ethics
@@ -245,16 +245,16 @@ The complete first source is retained in [CP3](https://github.com/jonysama/se-pr
 | How I reviewed the translations (and which tools assisted) | GPT-6.2 generated all dictionaries; assistant inspected the rendered headings and validation feedback and tested matching key sets. Owner linguistic review pending. |
 | How the switch keeps the visitor on the same page | setLanguage changes DOM text and metadata in place and preserves location hash; T-03 confirmed #work remains. Matching search is reset when language changes to avoid stale localized terms. |
 | lang attribute per language | document.documentElement.lang becomes kk, ru or en; T-03 checked each setting. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 and Kazakh letters observed in local browser T-04; public-hosted encoding check is not run. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 and Kazakh letters observed in T-04 locally and on the public HTTPS site; owner also supplied a Kazakh browser screenshot. |
 
-Local browser screenshots are evidence/local/lang-kk.png, lang-ru.png and lang-en.png. These are not deployed-site screenshots.
+Local screenshots remain under evidence/local/. The public browser run captured evidence/lang-kk.png, evidence/lang-ru.png and evidence/lang-en.png. The owner separately supplied screenshots in chat showing Kazakh, Russian, English and a narrow mobile view.
 
 
 ## 7. Task 6 — testing, security and quality
 
 ### 7.1 Traceability
 
-All six acceptance criteria were exercised on the local build; public release is not yet verified. Results are assistant/CI observations, pending student approval.
+All six acceptance criteria were exercised locally and the public release was tested; hosted limitations are recorded separately. Results are assistant/CI observations, pending student approval.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
@@ -267,31 +267,34 @@ All six acceptance criteria were exercised on the local build; public release is
 
 ### 7.2 Executed tests
 
-Actual browser run [48845909706](https://github.com/jonysama/se-practice/actions/runs/48845909706), using the source at e4b72d7. All observations are recorded in evidence/local/browser-results.json. The deployed-site category is deliberately not counted: no public URL is available.
+The original local run 48845909706 passed 15/15; its full results remain in evidence/local/browser-results.json. The following table reports the actual deployed run [48849510418](https://github.com/jonysama/se-practice/actions/runs/48849510418), with 14 PASS and 2 FAIL. The source is the same four-file deployment bundle supplied to the owner. The raw browser observations are retained in evidence/browser-results.json; the hosting cookie value is omitted from the report table.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | navigation | Read introduction | Handle jonysama and learning purpose visible | Hi, I'm jonysama. This is my learning journal: a collection of small software experiments and the evidence behind them. | PASS | Chrome local HTTP |
-| T-02 | navigation | Click each navigation link | Four target section hashes match | #about, #work, #learning, #contact | PASS | Chrome local HTTP |
-| T-03 | language switching | Navigate to Work, switch kk, ru, en | Correct root lang; #work unchanged; localized heading and title | kk: Мен жұмыс істеген жобалар / JONY / Жазбалар — Оқу портфолиосы; ru: Над чем я работал / JONY / Заметки — Учебное портфолио; en: What I've been working on / JONY / Field notes — Learning portfolio | PASS | Chrome local HTTP |
-| T-04 | language switching | Compare dictionary key sets and metadata | All 3 dictionaries have identical keys; Kazakh characters present | 53 matching keys; Жеке оқу портфолиосы: шағын бағдарламалық жобалар, тестілеу және оқу мақсаттары. | PASS | Chrome local HTTP |
-| T-05 | forms | Submit blank search | Localized empty feedback and no network submission | Enter a search term or choose Reset. | PASS | Chrome local HTTP |
-| T-06 | forms | Search PaperDesk then Reset | One result then two | Projects found: 1; reset 2 | PASS | Chrome local HTTP |
-| T-07 | error handling | Search unmatched HTML-like text | No results, no inserted image, reset restores list | No matching projects. Try another term.; images=0 | PASS | Chrome local HTTP |
-| T-08 | responsive layout | Set 390 px viewport, then 1280 px | No horizontal overflow | [[390,"kk",390],[390,"ru",390],[390,"en",390],[1280,"kk",1280],[1280,"ru",1280],[1280,"en",1280]] | PASS | Chrome local HTTP |
-| T-09 | links | Inspect GitHub profile and project targets | Three expected HTTPS GitHub links | https://github.com/jonysama/se-practice/tree/week-12/week-12; https://github.com/jonysama/se-practice/tree/sis-06/sis-06; https://github.com/jonysama | PASS | Chrome local HTTP |
-| T-10 | accessibility | Tab from fresh page | First tab reveals skip link; all buttons named | {"active":"skip","outline":"solid"}; buttons=5 | PASS | Chrome local HTTP |
-| T-11 | accessibility | Run axe-core | No serious or critical accessibility violations | landmark-complementary-is-top-level:moderate | PASS | Chrome local HTTP |
-| T-12 | browser compatibility | Use Firefox and submit matching search | Both language switch and search work | Firefox: ru, visible 1 | PASS | Firefox local HTTP |
-| T-13 | error handling | Load with JavaScript disabled | English content and navigation remain visible | English introduction and 4 navigation links; search disabled=true | PASS | Chrome local HTTP |
-| T-14 | forms | Switch language after blank search | Localized validation updates in all languages | Сұрау енгізіңіз немесе «Тазарту» батырмасын басыңыз. / Введите запрос или нажмите «Сбросить». / Enter a search term or choose Reset. | PASS | Chrome local HTTP |
-| T-15 | security | Inspect runtime storage and page errors | No storage entries and no page errors | [0,0,""]; page errors [] | PASS | Chrome local HTTP |
+| T-01 | navigation | Read introduction | Handle jonysama and learning purpose visible | Hi, I'm jonysama. This is my learning journal: a collection of small software experiments and the evidence behind them. | PASS | Chrome public HTTPS |
+| T-02 | navigation | Click each navigation link | Four target section hashes match | #about, #work, #learning, #contact | PASS | Chrome public HTTPS |
+| T-03 | language switching | Navigate to Work, switch kk, ru, en | Correct root lang; #work unchanged; localized heading and title | kk: Мен жұмыс істеген жобалар / JONY / Жазбалар — Оқу портфолиосы; ru: Над чем я работал / JONY / Заметки — Учебное портфолио; en: What I've been working on / JONY / Field notes — Learning portfolio | PASS | Chrome public HTTPS |
+| T-04 | language switching | Compare dictionary key sets and metadata | All 3 dictionaries have identical keys; Kazakh characters present | 53 matching keys; Жеке оқу портфолиосы: шағын бағдарламалық жобалар, тестілеу және оқу мақсаттары. | PASS | Chrome public HTTPS |
+| T-05 | forms | Submit blank search | Localized empty feedback and no network submission | Enter a search term or choose Reset. | PASS | Chrome public HTTPS |
+| T-06 | forms | Search PaperDesk then Reset | One result then two | Projects found: 1; reset 2 | PASS | Chrome public HTTPS |
+| T-07 | error handling | Search unmatched HTML-like text | No results, no inserted image, reset restores list | No matching projects. Try another term.; images=0 | PASS | Chrome public HTTPS |
+| T-08 | responsive layout | Set 390 px viewport, then 1280 px | No horizontal overflow | [[390,"kk",390],[390,"ru",390],[390,"en",390],[1280,"kk",1280],[1280,"ru",1280],[1280,"en",1280]] | PASS | Chrome public HTTPS |
+| T-09 | links | Inspect GitHub profile and project targets | Three expected HTTPS GitHub links | https://github.com/jonysama/se-practice/tree/week-12/week-12; https://github.com/jonysama/se-practice/tree/sis-06/sis-06; https://github.com/jonysama | PASS | Chrome public HTTPS |
+| T-10 | accessibility | Tab from fresh page | First tab reveals skip link; all buttons named | {"active":"skip","outline":"solid"}; buttons=5 | PASS | Chrome public HTTPS |
+| T-11 | accessibility | Run axe-core | No serious or critical accessibility violations | landmark-complementary-is-top-level:moderate | PASS | Chrome public HTTPS |
+| T-12 | browser compatibility | Use Firefox and submit matching search | Both language switch and search work | Firefox: ru, visible 1 | PASS | Firefox public HTTPS |
+| T-13 | error handling | Load with JavaScript disabled | English content and navigation remain visible | TimeoutError: locator.innerText: Timeout 30000ms exceeded. Call log:   - waiting for locator('#about')  | FAIL | Chrome public HTTPS |
+| T-14 | forms | Switch language after blank search | Localized validation updates in all languages | Сұрау енгізіңіз немесе «Тазарту» батырмасын басыңыз. / Введите запрос или нажмите «Сбросить». / Enter a search term or choose Reset. | PASS | Chrome public HTTPS |
+| T-15 | security | Inspect runtime storage and page errors | No storage entries and no page errors | No local/session storage or page errors; hosting __test cookie present (value omitted) | FAIL | Chrome public HTTPS |
+| T-16 | deployed-site | Fetch public page and assets via browser | HTTPS and HTTP 200 for all source assets | [["index.html",200],["style.css",200],["translations.js",200],["app.js",200]] | PASS | Chrome public HTTPS |
+
+T-13 and T-15 remain FAIL: the hosted page could not be reached in the no-JavaScript context within the test timeout and the hosting environment set a __test cookie. These observations are consistent with the host's browser verification; the website source itself does not write cookies. No change to the acceptance test was made to conceal these differences.
 
 ### 7.3 Automated checks
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Playwright | Chrome and Firefox, language, anchors, search, mobile, no-script fallback | 15/15 PASS |
+| Playwright | Chrome and Firefox, language, anchors, search, mobile, no-script fallback | Local 15/15; public HTTPS 14/16. |
 | axe-core 4.10.3 | Local accessibility rules in English page state | One moderate landmark issue; no serious or critical issues. |
 | Node syntax check | app.js and translations.js | Both syntax checks passed. |
 | Byte count | Four public assets | 25,533 bytes uncompressed (under 100 KB). |
@@ -320,11 +323,11 @@ A test with a second human participant has not yet taken place. Automated browse
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | pending | Local test HTTP on loopback only; InfinityFree certificate and HTTPS URL must be verified after upload. |
+| HTTPS | checked | T-16 confirmed HTTPS and HTTP 200 for all four assets; owner screenshot shows public HTTPS URL. |
 | Input validation | checked locally | Trim and cap search length; no HTML insertion or network submission; T-05, T-07 and T-14. |
 | Secret handling | checked source | No key or account credentials in site; W2/W3 pass; no hosting credential requested. |
 | Authentication | none | Public-only portfolio; no private area or user account to protect. |
-| Graceful failure | checked locally | No-results feedback, reset, static English fallback, disabled search with no JS (T-13). |
+| Graceful failure | limitation | Local no-script fallback passed; hosted T-13 timed out with JS disabled. |
 | Backup of source files | available | Versioned branch, first prototype retained and four-file deployment artifact generated from e4b72d7. |
 
 
@@ -371,39 +374,37 @@ AI evidence records the current exchange and assistant-led phases honestly. Six 
 
 | | |
 | --- | --- |
-| Public URL | Pending owner InfinityFree account and HTTPS address; not deployed |
-| Final commit | e4b72d778c055a3d585a0549cbdec70c3f1873cc (locally tested release candidate, not a launched release) |
-| Release tag | Not created: tag only after actual deployment and verification |
-| Launch date | Not launched |
-| Hosting limitations | Account access, domain selection and certificate issuance require the owner. No provider credentials were requested. |
-| Known limitations | No real contact form, no database or authentication. Owner content and translation approval, other-person user test, full AI exchanges, hosted verification and reflection pending. |
+| Public URL | https://zhanibek-portfolio.gt.tc/ |
+| Final commit | e4b72d778c055a3d585a0549cbdec70c3f1873cc (four public files in the deployed bundle) |
+| Release tag | Pending tag creation for the verified source commit |
+| Launch date | 11 December 2026 |
+| Hosting limitations | Free InfinityFree subdomain; owner created the account and uploaded the archive. DNS and hosting service warnings appeared during setup. Hosted no-JavaScript check timed out and a host verification cookie appeared. No credentials requested. |
+| Known limitations | No contact submission, no database or authentication. One moderate accessibility finding, T-13 and T-15 failed on the host, independent user test, full AI exchanges and reflection outstanding. |
 
-Deployment artifact: [infinityfree-site.zip](https://github.com/jonysama/se-practice/actions/runs/48845909706/artifacts/16555906500), containing only index.html, style.css, translations.js and app.js. Upload the extracted files to the domain's htdocs folder. Local screenshots are explicitly stored in evidence/local/; no launch screenshot has been substituted.
+Owner supplied browser screenshots in chat showing the public site in English, Kazakh and Russian, plus a mobile emulation view. Actual public browser screenshots were independently captured by GitHub Actions in [run 48849510418](https://github.com/jonysama/se-practice/actions/runs/48849510418) and committed in a7650d3: [desktop](evidence/launch-desktop.png), [mobile](evidence/launch-mobile.png), [Kazakh](evidence/lang-kk.png), [Russian](evidence/lang-ru.png), [English](evidence/lang-en.png). Local prototype evidence remains separate.
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | NOT RUN | Local T-03 and T-04 pass; hosted site pending. |
-| Every navigation path | NOT RUN | Local T-02 passes. |
-| Every asset (images, fonts, styles) | NOT RUN | Four-file deployment archive generated; hosting pending. |
-| Every form | NOT RUN | Local search verified T-05, T-06, T-07, T-14; no remote submission. |
-| Mobile layout | NOT RUN | Local 390 px tests pass. |
+| Every language | PASS | T-03 and T-04: all three languages, metadata and 53 keys; owner screenshots. |
+| Every navigation path | PASS | T-02: four section hashes reached. T-09: expected external link destinations inspected, not an external availability scan. |
+| Every asset (images, fonts, styles) | PASS | T-16: index.html, style.css, translations.js, app.js all HTTP 200 via HTTPS. No external images or fonts. |
+| Every form | PASS | T-05, T-06, T-07, T-14: empty, matching, unmatched and localized feedback in the real public form. |
+| Mobile layout | PASS | T-08: 390 and 1280 px in all three languages, no horizontal overflow; mobile screenshot. |
+
+Other deployed tests: T-13 and T-15 FAIL as explained in §7.2. No claim of unrestricted hosting or zero cookies on the hosted environment.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Desktop/mobile launch screenshots require the actual InfinityFree URL. Local prototype screenshots are not launch evidence. |
-| E2 | Three language screenshots exist locally, but not on the deployed site. |
-| A1 | Six distinct, complete student/AI exchanges with evaluations have not been supplied. |
-| L4 | CP1–CP4 recorded; CP5 cannot be claimed before publication. |
-| L10 | Fifteen local tests passed; the deployed-site category is not yet run. |
-| L11 | Real automated tests recorded, but no other-person manual user test yet. |
-| L14 | No verified public HTTPS URL, release tag or deployed checks. |
-| L15 | Student's independently written 400–600-word reflection is pending. |
+| A1 | Six distinct complete student/AI exchanges and evaluations not yet provided. |
+| L11 | No other-person user test recorded. |
+| L14 | Release tag creation is pending. |
+| L15 | Student reflection pending. |
 
-Actual checker run [48846562021](https://github.com/jonysama/se-practice/actions/runs/48846562021): 18 PASS, 8 FAIL, 0 ERROR. The declaration records these numbers. These are structural checks, not an assigned grade.
+Structural checker results will be synchronized after the actual run. Public browser FAIL results are retained and explained, not hidden.
 
 ## 10. Reflection
 

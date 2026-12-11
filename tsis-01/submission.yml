@@ -1,4 +1,4 @@
-# TSIS #01 — measured local candidate, not yet published.
+# TSIS #01 — published candidate, measured public tests.
 schema: 1
 assignment: "tsis-01"
 
@@ -13,10 +13,10 @@ assistant:
   model: "GPT-6.2"
 
 site:
-  url: ""
+  url: "https://zhanibek-portfolio.gt.tc/"
   final_commit: e4b72d778c055a3d585a0549cbdec70c3f1873cc
   release_tag: ""
-  launch_date: ""
+  launch_date: "2026-12-11"
   languages: [kk, ru, en]
   authentication: none
 
@@ -25,8 +25,8 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 6
-  tests: 15
-  tests_passed: 15
+  tests: 16
+  tests_passed: 14
   exchanges: 0
 
 checker:
@@ -50,4 +50,4 @@ honesty:
   permissions_obtained: yes
   translations_reviewed: no
   runs_unedited: no
-  ai_usage_disclosed: no
+  ai_usage_disclosed: yes
