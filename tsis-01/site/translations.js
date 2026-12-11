@@ -50,7 +50,9 @@ window.translations = {
     "github": "Open GitHub profile",
     "privacyTitle": "Privacy",
     "privacy": "This site has no analytics, accounts or contact submission. Search stays in this page and is not sent anywhere. External links open GitHub when you follow them.",
-    "footer": "JONY / FIELD NOTES · A learning portfolio"
+    "footer": "JONY / FIELD NOTES · A learning portfolio",
+    "navLabel": "Main navigation",
+    "backTop": "Back to top"
   },
   "ru": {
     "title": "JONY / Заметки — Учебное портфолио",
@@ -103,7 +105,9 @@ window.translations = {
     "github": "Открыть профиль GitHub",
     "privacyTitle": "Конфиденциальность",
     "privacy": "На сайте нет аналитики, аккаунтов и отправки сообщений. Поиск выполняется внутри страницы и никуда не передаётся. Внешние ссылки ведут на GitHub.",
-    "footer": "JONY / ЗАМЕТКИ · Учебное портфолио"
+    "footer": "JONY / ЗАМЕТКИ · Учебное портфолио",
+    "navLabel": "Главная навигация",
+    "backTop": "К началу страницы"
   },
   "kk": {
     "title": "JONY / Жазбалар — Оқу портфолиосы",
@@ -156,6 +160,8 @@ window.translations = {
     "github": "GitHub профилін ашу",
     "privacyTitle": "Құпиялық",
     "privacy": "Сайтта аналитика, аккаунт және хабарлама жіберу жоқ. Іздеу осы бетте орындалады және ешқайда жіберілмейді. Сыртқы сілтемелер GitHub-қа апарады.",
-    "footer": "JONY / ЖАЗБАЛАР · Оқу портфолиосы"
+    "footer": "JONY / ЖАЗБАЛАР · Оқу портфолиосы",
+    "navLabel": "Негізгі навигация",
+    "backTop": "Беттің басына оралу"
   }
 };

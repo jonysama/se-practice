@@ -27,6 +27,7 @@ function setLanguage(code) {
   for (const el of document.querySelectorAll('[data-placeholder]')) el.placeholder = text[el.dataset.placeholder];
   for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', text[el.dataset.label]);
   for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === code));
+  if (mode === 'search') { mode = 'all'; term = ''; query.value = ''; }
   renderResults();
 }
 for (const button of document.querySelectorAll('[data-lang]')) button.addEventListener('click', () => setLanguage(button.dataset.lang));

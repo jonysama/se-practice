@@ -9,7 +9,7 @@
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a href="#about" class="brand">JONY<span> / 01</span></a>
-<nav aria-label="Main navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#work" data-i18n="navWork">Work</a><a href="#learning" data-i18n="navLearning">Learning</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+<nav aria-label="Main navigation" data-label="navLabel"><a href="#about" data-i18n="navAbout">About</a><a href="#work" data-i18n="navWork">Work</a><a href="#learning" data-i18n="navLearning">Learning</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
 <div class="languages" role="group" aria-label="Choose language" data-label="language"><button type="button" data-lang="kk" lang="kk" aria-pressed="false">KK</button><button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button></div>
 </div></header>
 <main id="main" class="wrap">
@@ -19,7 +19,7 @@
 </section>
 <section id="work" class="section">
 <p data-i18n="workLabel" class="eyebrow">01 / PROJECT INDEX</p><h2 data-i18n="workTitle">What I've been working on</h2><p data-i18n="workIntro" class="lead">Two educational prototypes, developed with AI assistance and documented in my public repository.</p>
-<form id="project-search" role="search"><label for="query" data-i18n="searchLabel">Find a project</label><div class="search-row"><input id="query" name="query" type="search" maxlength="80" placeholder="Search by name or topic" data-placeholder="searchPlaceholder" autocomplete="off"><button type="submit" class="primary" data-i18n="filter">Filter</button><button type="reset" class="secondary" data-i18n="reset">Reset</button></div></form>
+<form id="project-search" role="search" aria-label="Find a project" data-label="searchLabel"><label for="query" data-i18n="searchLabel">Find a project</label><div class="search-row"><input id="query" name="query" type="search" maxlength="80" placeholder="Search by name or topic" data-placeholder="searchPlaceholder" autocomplete="off"><button type="submit" class="primary" data-i18n="filter">Filter</button><button type="reset" class="secondary" data-i18n="reset">Reset</button></div></form>
 <p id="feedback" role="status" aria-live="polite">Showing all projects.</p>
 <div class="projects">
 <article class="project" data-project="1"><p data-i18n="project1Type" class="eyebrow">01 / AVAILABILITY</p><div class="project-mark" aria-hidden="true">01<span>↗</span></div><h3 data-i18n="project1Name">Smart Campus</h3><p data-i18n="project1Text">A room availability checker with deterministic booking rules, matching tests and a comparison between code and low-code implementations.</p><p data-i18n="project1Tags" class="tags">TypeScript · React · Testing</p><a href="https://github.com/jonysama/se-practice/tree/week-12/week-12" data-i18n="evidence">View project evidence</a></article>
@@ -27,5 +27,5 @@
 </div></section>
 <section id="learning" class="section"><p data-i18n="learningLabel" class="eyebrow">02 / LEARNING</p><h2 data-i18n="learningTitle">What I want to understand better</h2><div class="learning"><article><span aria-hidden="true">01</span><h3 data-i18n="learn1">Software engineering</h3><p data-i18n="learn1Text">Make requirements, design and test evidence traceable.</p></article><article><span aria-hidden="true">02</span><h3 data-i18n="learn2">Data and logic</h3><p data-i18n="learn2Text">Keep calculations predictable and validate their inputs.</p></article><article><span aria-hidden="true">03</span><h3 data-i18n="learn3">Secure systems</h3><p data-i18n="learn3Text">Understand boundaries, permissions and failure handling.</p></article></div></section>
 <section id="contact" class="section contact"><div><p data-i18n="contactLabel" class="eyebrow">03 / CONTACT</p><h2 data-i18n="contactTitle">Find me on GitHub</h2><p data-i18n="contactText">My public repository is the place to explore project source and engineering notes.</p><a class="primary" href="https://github.com/jonysama" data-i18n="github">Open GitHub profile</a></div><aside><h3 data-i18n="privacyTitle">Privacy</h3><p data-i18n="privacy">This site has no analytics, accounts or contact submission. Search stays in this page and is not sent anywhere. External links open GitHub when you follow them.</p></aside></section>
-</main><footer class="wrap"><p data-i18n="footer">JONY / FIELD NOTES · A learning portfolio</p><a href="#about">↑</a></footer>
+</main><footer class="wrap"><p data-i18n="footer">JONY / FIELD NOTES · A learning portfolio</p><a href="#about" aria-label="Back to top" data-label="backTop">↑</a></footer>
 </body></html>
