@@ -2,10 +2,15 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from security_headers import apply_security_headers
 
 PUBLIC = frozenset({"/", "/index.html", "/style.css", "/ui.mjs", "/logic.mjs", "/validate.mjs"})
 
 class Handler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        apply_security_headers(self)
+        super().end_headers()
+
     def permitted(self):
         if urlsplit(self.path).path not in PUBLIC:
             self.send_error(404)
