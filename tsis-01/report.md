@@ -382,7 +382,7 @@ Assistant-led technical choices and proposals for student approval, not a signed
 | 4 | Keep the original native search form | corrected | Without JavaScript the form must not transmit search text; disable controls until initialized and remove input name. | e4b72d7; T-13 re-test shows search disabled. |
 | 5 | Add a server-side contact form or authentication for a personal page | rejected | Unnecessary private data handling and deployment complexity; GitHub link meets FR-07. | CP2 design decision 3; T-09. |
 
-AI evidence records the current exchange and assistant-led phases honestly. Six separate complete prompt/response exchanges and student evaluations have not yet been supplied.
+AI evidence records six actual retrospective phase-specific exchanges after deployment. The student-supplied reflection excerpts are mapped to topics as evaluations; these are not six individually submitted evaluations. The original engineering exchanges remain incomplete.
 
 
 ## 9. Task 8 — deployment and launch
@@ -396,7 +396,7 @@ AI evidence records the current exchange and assistant-led phases honestly. Six 
 | Release tag | tsis-01-v1.0.0 (verified Git ref pointing to deployed source) |
 | Launch date | 11 December 2026 |
 | Hosting limitations | Free InfinityFree subdomain; owner created the account and uploaded the archive. DNS and hosting service warnings appeared during setup. Hosted no-JavaScript check timed out and a host verification cookie appeared. No credentials requested. |
-| Known limitations | No contact submission, no database or authentication. One moderate accessibility finding, T-13 and T-15 failed on the host, independent user feedback recorded in §7.4; multilingual search, mobile focus order and external link verification remain limitations. Six AI exchanges require student evaluations. |
+| Known limitations | No contact submission, no database or authentication. One moderate accessibility finding, T-13 and T-15 failed on the host, independent user feedback recorded in §7.4; multilingual search, mobile focus order and external link verification remain limitations. Six retrospective AI exchanges are documented; original phase transcripts remain incomplete. |
 
 Owner supplied browser screenshots in chat showing the public site in English, Kazakh and Russian, plus a mobile emulation view. Actual public browser screenshots were independently captured by GitHub Actions in [run 48849510418](https://github.com/jonysama/se-practice/actions/runs/48849510418) and committed in a7650d3: [desktop](evidence/launch-desktop.png), [mobile](evidence/launch-mobile.png), [Kazakh](evidence/lang-kk.png), [Russian](evidence/lang-ru.png), [English](evidence/lang-en.png). Local prototype evidence remains separate.
 
@@ -416,7 +416,7 @@ Other deployed tests: T-13 and T-15 FAIL as explained in §7.2. No claim of unre
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | Six distinct complete student/AI exchanges and evaluations not yet provided. |
+| A1 | Six retrospective exchanges and reflection excerpts are now recorded. Their eligibility as original workflow evidence requires instructor judgement; checker result pending. |
 
 Original checker run 48850672865 recorded 23 PASS, 3 FAIL, 0 ERROR. The release tag was then confirmed through the GitHub tag reference. Public browser FAIL results are retained and explained, not hidden.
 

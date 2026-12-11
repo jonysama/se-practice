@@ -19,9 +19,9 @@
 
 **Every important finding of the agentic review was verified by me before I acted on it:** no — assistant/CI verification; owner supplied public language and mobile screenshots, further independent review pending.
 
-**The requirements, the privacy decisions, the design decisions, the test verdicts, the review decisions and the reflection are my own judgement, written by me:** no — technical draft AI-assisted; independent student judgments and reflection are outstanding.
+**The requirements, the privacy decisions, the design decisions, the test verdicts, the review decisions and the reflection are my own judgement, written by me:** no — technical draft AI-assisted; the student supplied a reflection, and independent judgments on the earlier engineering decisions remain only partly documented.
 
-**Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md was observed:** no — exact excerpts are identified as excerpts, not complete exchange transcripts; test results are real.
+**Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md was observed:** no — six actual retrospective prompts and textual responses are archived; chat visualizations are represented in text, evaluations are mapped from the student-supplied reflection, and original development exchanges remain incomplete. Test results are real.
 
 **No credentials of any kind are anywhere in tsis-01/:** yes — no account credentials were requested or added; checker confirms no key-like values in site/.
 
