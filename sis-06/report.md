@@ -466,6 +466,4 @@ The record distinguishes the actual user assignment request and the subsequent r
 
 | Check | Why it stays |
 | --- | --- |
-| L16 | Previous run: L16 failed because the reflection was missing. A disclosed draft is now present; final structural results will be synchronized after the next run. |
-
-
+| none | GitHub Actions run 48820881461: 22 PASS, 0 FAIL, 0 ERROR. Structural success does not certify independent student authorship, review, or signature. |

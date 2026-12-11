@@ -1,4 +1,4 @@
-# SIS #06 — actual measured checker result; student reflection pending.
+# SIS #06 — measured checker result; independent student approval pending.
 schema: 1
 assignment: "sis-06"
 
@@ -32,11 +32,11 @@ decision:
   release: ready-with-conditions
 
 checker:
-  pass: 21
-  fail: 1
+  pass: 22
+  fail: 0
   error: 0
-  commit: ffb2492
-  known_fails: [L16]
+  commit: dec4004
+  known_fails: []
 
 review_findings:
   - "finding 1: internal test directory was served with HTTP 200 before the allowlist and HTTP 404 afterward."
