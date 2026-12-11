@@ -2,7 +2,7 @@
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| ChatGPT (web, GitHub editing connector) | GPT-6.2 | Requirements draft, code-based implementation, Node-RED flow, review, tests, technical report and declaration | report.md, AI_USAGE.md, submission.yml, code/, lowcode/, tests/browser-comparison.mjs, .github/workflows/sis-06.yml |
+| ChatGPT (web, GitHub editing connector) | GPT-6.2 | Requirements draft, code-based implementation, Node-RED flow, review, tests, technical report, declaration and disclosed reflection draft | report.md, AI_USAGE.md, submission.yml, code/, lowcode/, tests/browser-comparison.mjs, .github/workflows/sis-06.yml |
 | ChatGPT (read-only phase) | GPT-6.2 | Review of immutable snapshot and candidate findings | none during review |
 | Node-RED | 4.0.9, free self-hosted runtime | Actual visual flow; no built-in AI | lowcode/flow configuration |
 | GitHub Actions and Playwright | Not AI | Real unit, browser, runtime security and audit checks, actual screenshots | evidence/ |
@@ -19,7 +19,7 @@
 
 **I tested only my own application, on my own machine or my own free account:** yes for the isolated owned lab builds in GitHub Actions; no external target or student-local run claimed.
 
-**The acceptance criteria, the labels, the verdicts, the threat model, the selection, the decision and the reflection are my own judgement, written by me:** no — AI-assisted technical proposals; independent student approval and reflection pending.
+**The acceptance criteria, the labels, the verdicts, the threat model, the selection, the decision and the reflection are my own judgement, written by me:** no — AI-assisted technical proposals; independent student approval pending; section 10 now includes an explicitly AI-assisted reflection draft that must be replaced by the student's own reflection.
 
 **Every output in report.md was pasted from a real run, unedited:** yes — selected log lines and exact observed browser outputs, with commit patches identified.
 
@@ -27,5 +27,5 @@
 
 **Anything I accepted from the AI without fully understanding it:** student acceptance not confirmed. Review the validation pattern, JSONata, local server allowlist and security headers, and audit findings before signing.
 
-Signed: pending student verification
+Signed: pending student verification and signature
 Date: 11 December 2026

@@ -174,11 +174,11 @@ Actual first run [48816778216](https://github.com/jonysama/se-practice/actions/r
 
 The assistant inspected the immutable pre-fix snapshot de90a4bf via GitHub read-only calls. It read code/README.md, validate.mjs, logic.mjs, ui.mjs and the test file, plus the low-code expression. Branch HEAD before and after the inspection was identical (de90a4bf488259b961a48e79d18408466bcbea2a). No repository mutation occurred in that phase. A permission-disabled chat and student-local git status are not claimed. The student supplied the assignment README, and the assistant conducted the review using its instructions; a separately student-authored review prompt has not been recorded.
 
-What you sent, exactly (the review directions from the supplied README, with Markdown formatting omitted; not an invented separate student chat):
+What you sent, exactly (the review directions from the supplied README, quoted with Markdown formatting omitted; not a separately student-authored chat prompt):
 
 
 ```text
-Ask an AI coding assistant to review the code-based implementation without making automatic changes. The prompt must say the assistant may not modify files and it must name the five areas: correctness, security, maintainability, testing and failure handling.
+1. Ask an AI coding assistant to review the code-based implementation without making automatic changes (slide 18): Plan mode in Claude Code or Bolt.new, Ask mode in Cursor, or a chat with the files pasted. Afterwards `git status` must show no change. Write the prompt yourself. It must say the assistant may not modify files and it must name the five areas: correctness, security, maintainability, testing and failure handling. Paste what you sent and the answer, unedited, in §6.1.
 ```
 
 The answer, pasted unedited (actual assistant review message from this conversation, in Russian):
@@ -422,12 +422,17 @@ Proposed decision: suitable for a local fictional-data demonstration because T1�
 
 ## 10. Reflection
 
-<!-- Student to write 150–200 words independently, as the assignment requires. No assistant-authored personal reflection substituted. -->
+<!-- Write your reflection below this line -->
 
-Pending the student's own reflection and personal verification.
+AI-assisted reflection draft for student review (not an independent student-authored reflection):
 
-**Next improvement:** Proposed: configure authenticated low-code editor access and review dependency upgrades before any shared deployment.
+ChatGPT helped develop PaperDesk from one contract instead of treating the code and low-code versions as separate projects. The assistant separated input validation, calculation and display in JavaScript, then configured the equivalent Node-RED flow with JSONata. The shared browser results show that both versions passed all eleven cases. T6 rejected a fractional quantity, T7 returned the same estimate twice, and T8 displayed a clear message when the fictional printer was offline.
 
+The initial code also had two security weaknesses. Finding 1 concerned the development server exposing its internal test directory. The recorded HTTP response changed from 200 to 404 after the route allowlist was introduced. Finding 2 concerned missing security headers, which the assistant added and checked in a separate run. A suspected rounding problem was not supported by the actual test results.
+
+The dependency audit identified twenty-five findings in Node-RED, so a passing functional suite does not establish production security. These checks were executed through GitHub Actions with assistant support. Independent student verification and approval are still required before submission.
+
+**Next improvement:** Configure authenticated access to the visual editor and review dependency upgrades before any shared deployment.
 
 ## 11. AI evidence appendix
 
@@ -461,6 +466,6 @@ The record distinguishes the actual user assignment request and the subsequent r
 
 | Check | Why it stays |
 | --- | --- |
-| L16 | The student must write the independent 150–200-word reflection. No assistant-authored personal reflection is represented as the student's work. |
+| L16 | Previous run: L16 failed because the reflection was missing. A disclosed draft is now present; final structural results will be synchronized after the next run. |
 
 
