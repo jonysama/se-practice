@@ -90,7 +90,7 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 11 December 2026 | recorded after push | — | requirements and privacy baseline |
+| CP1 Requirements | 11 December 2026 | 49302f7 | — | requirements and privacy baseline |
 | CP2 Design | pending | pending | — | sitemap, wireframes, UML before implementation |
 | CP3 Prototype | pending | pending | — | first usable output |
 | CP4 Quality | pending | pending | — | tests and review |
@@ -141,49 +141,47 @@ Use the existing public GitHub profile as the only contact method. No contact su
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+index.html (EN / KK / RU)
+├── #about — introduction
+├── #work — project cards and filter
+├── #learning — topics and next steps
+└── #contact — GitHub and privacy
 ```
 
-| Wireframe | File in `design/` |
+| Wireframe | File in design/ |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.puml |
+| Mobile | design/wireframe-mobile.puml |
 
 ### 4.2 Diagrams
 
-| Diagram | Kind | File in `design/` |
+| Diagram | Kind | File in design/ |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | design/language-sequence.puml |
+| Structure | component | design/components.puml |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | A semantic single page, header, main sections and footer; separate stylesheet, translations and interaction script. |
+| Navigation | Native anchors for the four sections; skip link and ordinary external GitHub links. |
+| Language switching | Buttons select a dictionary and update text, metadata and root language without changing the current anchor. |
+| Storage | No database, cookie or local storage; selected language and project filter live in memory only. |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Static one-page journal | Multi-page React portfolio | Smaller payload and simpler hosting; individual sections share one document. |
+| 2 | Central translation dictionary | Three HTML copies | One structure reduces drift; JavaScript is needed to switch language. |
+| 3 | Local search and public GitHub contact | Server-side contact form | Avoids storing messages or credentials; visitors cannot send messages directly. |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
-
----
+| none | Original layout, CSS and copy; system font stack | No external assets or libraries distributed. |
 
 ## 5. Task 4 — vibe-coded implementation
 
