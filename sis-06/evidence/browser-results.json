@@ -1,0 +1,238 @@
+[
+  {
+    "build": "code",
+    "id": "T1",
+    "expected": "3 sheets",
+    "observed": "3 sheets",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T2",
+    "expected": "1 sheet",
+    "observed": "1 sheet",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T3",
+    "expected": "250 sheets",
+    "observed": "250 sheets",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T4",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T5",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T6",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T7",
+    "expected": "3 sheets",
+    "observed": "3 sheets",
+    "second": "3 sheets",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T8",
+    "expected": "Printer offline. Try again later.",
+    "observed": "Printer offline. Try again later.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T9",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T10",
+    "expected": "Choose A5 or A6.",
+    "observed": "Choose A5 or A6.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "id": "T11",
+    "expected": "Choose Ready or Offline.",
+    "observed": "Choose Ready or Offline.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "<img src=x onerror=alert(1)>",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "10000 digits",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "1e2",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "-5",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "code",
+    "security": "01",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T1",
+    "expected": "3 sheets",
+    "observed": "3 sheets",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T2",
+    "expected": "1 sheet",
+    "observed": "1 sheet",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T3",
+    "expected": "250 sheets",
+    "observed": "250 sheets",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T4",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T5",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T6",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T7",
+    "expected": "3 sheets",
+    "observed": "3 sheets",
+    "second": "3 sheets",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T8",
+    "expected": "Printer offline. Try again later.",
+    "observed": "Printer offline. Try again later.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T9",
+    "expected": "Enter a quantity from 1 to 500.",
+    "observed": "Enter a quantity from 1 to 500.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T10",
+    "expected": "Choose A5 or A6.",
+    "observed": "Choose A5 or A6.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "id": "T11",
+    "expected": "Choose Ready or Offline.",
+    "observed": "Choose Ready or Offline.",
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "<img src=x onerror=alert(1)>",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "10000 digits",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "1e2",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "-5",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  },
+  {
+    "build": "lowcode",
+    "security": "01",
+    "observed": "Enter a quantity from 1 to 500.",
+    "images": 0,
+    "dialogs": [],
+    "verdict": "PASS"
+  }
+]

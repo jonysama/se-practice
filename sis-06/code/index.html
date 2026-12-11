@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PaperDesk | Flyer sheet estimate</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><span class="eyebrow">PAPERDESK / PRINT PLANNING</span><h1>How much paper do I need?</h1><p>Estimate A4 sheets for one single-sided flyer run.</p></header>
+<form><label>Flyer quantity (1–500)<input name="quantity" id="quantity" inputmode="numeric" value="5"></label>
+<div class="grid"><label>Finished size<input name="size" id="size" list="sizes" value="A5"><datalist id="sizes"><option value="A5"><option value="A6"></datalist></label>
+<label>Printer status<input name="status" id="status" list="statuses" value="Ready"><datalist id="statuses"><option value="Ready"><option value="Offline"></datalist></label></div>
+<button type="submit">Estimate sheets</button></form><section class="output"><span>ESTIMATE / FEEDBACK</span><p id="result" role="status"></p></section>
+<footer>A5: 2 per sheet · A6: 4 per sheet<br>Fictional printer status. No print job is created.</footer></main><script type="module" src="ui.mjs"></script></body></html>
