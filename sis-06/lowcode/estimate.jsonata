@@ -1,0 +1,12 @@
+(
+  $q := payload.quantity;
+  $size := payload.size;
+  $status := payload.status;
+  $valid := $type($q)="string" ? ($exists($match($q,/^[1-9][0-9]{0,2}$/)) ? $number($q)<=500 : false) : false;
+  $message := $not($valid) ? "Enter a quantity from 1 to 500." :
+    $not($size in ["A5","A6"]) ? "Choose A5 or A6." :
+    $not($status in ["Ready","Offline"]) ? "Choose Ready or Offline." :
+    $status="Offline" ? "Printer offline. Try again later." :
+    ($sheets := $ceil($number($q)/($size="A5"?2:4)); $string($sheets)&($sheets=1?" sheet":" sheets"));
+  {"quantity":$q,"size":$size,"status":$status,"result":$message}
+)

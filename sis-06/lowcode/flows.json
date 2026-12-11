@@ -1,0 +1,131 @@
+[
+  {
+    "id": "6000000000000001",
+    "type": "tab",
+    "label": "PaperDesk SIS 06",
+    "disabled": false,
+    "info": "Form → declarative JSONata estimate → escaped Mustache response"
+  },
+  {
+    "id": "6000000000000002",
+    "type": "http in",
+    "z": "6000000000000001",
+    "name": "Open form",
+    "x": 120,
+    "y": 80,
+    "wires": [
+      [
+        "6000000000000004"
+      ]
+    ],
+    "url": "/estimate",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "6000000000000003",
+    "type": "http in",
+    "z": "6000000000000001",
+    "name": "Submit estimate",
+    "x": 120,
+    "y": 160,
+    "wires": [
+      [
+        "6000000000000005"
+      ]
+    ],
+    "url": "/estimate",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "6000000000000004",
+    "type": "change",
+    "z": "6000000000000001",
+    "name": "Default inputs",
+    "x": 320,
+    "y": 80,
+    "wires": [
+      [
+        "6000000000000005"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"quantity\":\"5\",\"size\":\"A5\",\"status\":\"Ready\"}",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "6000000000000005",
+    "type": "change",
+    "z": "6000000000000001",
+    "name": "Validate and estimate",
+    "x": 560,
+    "y": 120,
+    "wires": [
+      [
+        "6000000000000006"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "(\n  $q := payload.quantity;\n  $size := payload.size;\n  $status := payload.status;\n  $valid := $type($q)=\"string\" ? ($exists($match($q,/^[1-9][0-9]{0,2}$/)) ? $number($q)<=500 : false) : false;\n  $message := $not($valid) ? \"Enter a quantity from 1 to 500.\" :\n    $not($size in [\"A5\",\"A6\"]) ? \"Choose A5 or A6.\" :\n    $not($status in [\"Ready\",\"Offline\"]) ? \"Choose Ready or Offline.\" :\n    $status=\"Offline\" ? \"Printer offline. Try again later.\" :\n    ($sheets := $ceil($number($q)/($size=\"A5\"?2:4)); $string($sheets)&($sheets=1?\" sheet\":\" sheets\"));\n  {\"quantity\":$q,\"size\":$size,\"status\":$status,\"result\":$message}\n)",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "6000000000000006",
+    "type": "template",
+    "z": "6000000000000001",
+    "name": "Escaped form + result",
+    "x": 810,
+    "y": 120,
+    "wires": [
+      [
+        "6000000000000007"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "html",
+    "syntax": "mustache",
+    "template": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>PaperDesk | Visual flow</title><style>*{box-sizing:border-box}body{margin:0;background:#edf3f1;color:#1b3934;font:16px system-ui,sans-serif}main{max-width:640px;margin:40px auto;padding:32px;background:white;border:1px solid #cbded4;border-radius:14px}h1{margin:10px 0;font-size:32px}.tag,section span{font-size:12px;letter-spacing:.12em;color:#52776a;font-weight:700}p,footer{color:#436359}form{margin-top:24px}label{display:grid;gap:6px;font-size:14px;font-weight:600}input{width:100%;font:inherit;border:1px solid #b3c6ba;border-radius:6px;padding:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}button{background:#22624e;color:white;font:inherit;font-weight:650;border:0;border-radius:7px;padding:12px 20px}section{margin-top:22px;padding:16px;background:#ecf7f0;border:1px solid #b4d0bf;border-radius:8px}#result{font-size:22px;font-weight:650;margin:8px 0;overflow-wrap:anywhere}footer{font-size:13px;margin-top:18px;line-height:1.6}@media(max-width:480px){main{margin:8px;padding:18px}.grid{grid-template-columns:1fr}}</style></head><body><main><span class=\"tag\">PAPERDESK / NODE-RED FLOW</span><h1>How much paper do I need?</h1><p>Estimate A4 sheets for one single-sided flyer run.</p><form method=\"post\" action=\"/estimate\"><label>Flyer quantity (1–500)<input id=\"quantity\" name=\"quantity\" inputmode=\"numeric\" value=\"{{payload.quantity}}\"></label><div class=\"grid\"><label>Finished size<input id=\"size\" name=\"size\" list=\"sizes\" value=\"{{payload.size}}\"><datalist id=\"sizes\"><option value=\"A5\"><option value=\"A6\"></datalist></label><label>Printer status<input id=\"status\" name=\"status\" list=\"statuses\" value=\"{{payload.status}}\"><datalist id=\"statuses\"><option value=\"Ready\"><option value=\"Offline\"></datalist></label></div><button type=\"submit\">Estimate sheets</button></form><section><span>ESTIMATE / FEEDBACK</span><p id=\"result\" role=\"status\">{{payload.result}}</p></section><footer>A5: 2 per sheet · A6: 4 per sheet<br>Fictional printer status. No print job is created.</footer></main></body></html>",
+    "output": "str"
+  },
+  {
+    "id": "6000000000000007",
+    "type": "http response",
+    "z": "6000000000000001",
+    "name": "Respond",
+    "x": 1030,
+    "y": 120,
+    "wires": [],
+    "statusCode": "200",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "X-Content-Type-Options": "nosniff"
+    }
+  }
+]
