@@ -313,6 +313,14 @@ Selected actual CI log lines, unedited:
 2026-12-11T18:19:54.6896274Z 11531 site/translations.js
 ```
 
+Public HTTPS run 48849510418, selected actual output:
+
+```text
+2026-12-11T18:39:49.3203830Z {"id":"T-13","category":"error handling","steps":"Load with JavaScript disabled","expected":"English content and navigation remain visible","observed":"TimeoutError: locator.innerText: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#about')\n","verdict":"FAIL","environment":"Chrome public HTTPS"}
+2026-12-11T18:39:50.0538493Z {"id":"T-16","category":"deployed-site","steps":"Fetch public page and assets via browser","expected":"HTTPS and HTTP 200 for all source assets","observed":"[[\"index.html\",200],[\"style.css\",200],[\"translations.js\",200],[\"app.js\",200]]","verdict":"PASS","environment":"Chrome public HTTPS"}
+2026-12-11T18:39:50.9409145Z BROWSER_TOTAL 16 PASS 14 FAIL 2
+```
+
 Axe's moderate issue is landmark-complementary-is-top-level. It remains disclosed; no full WCAG compliance claim is made.
 
 ### 7.4 Manual user test
