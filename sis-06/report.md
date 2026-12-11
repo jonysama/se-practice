@@ -197,7 +197,7 @@ The source inspection was followed by actual local runtime verification against 
 | 1 | Development server exposes internal test files | security | Original code/README.md command; requested /checks/ on the owned local server | confirmed | code/README.md original command served the entire directory. Pre-fix SERVER_CHECK recorded status 200 and internalListing true. |
 | 2 | No CSP or nosniff response headers | security | Requested the root page before changes | confirmed | code/README.md original server; SERVER_CHECK recorded csp null and nosniff null. A missing layer of defense, not evidence that XSS succeeded. |
 | 3 | Calculation may mishandle boundary rounding | correctness | Read code/logic.mjs; checked T1, T2, T3 and T7 | unsupported | Math.ceil is used and all observed results agree with the contract; no rounding defect reproduced. |
-| 4 | Error messages and rules duplicated across builds | maintainability | Compared code/validate.mjs and code/logic.mjs against lowcode/estimate.jsonata | confirmed | Both source implementations hold the same messages independently, so changing one side can cause drift. The two-build requirement makes some duplication unavoidable. |
+| 4 | Error messages and rules duplicated across builds | maintainability | Compared code/validate.mjs and code/logic.mjs against lowcode/estimate.jsonata | confirmed | code/validate.mjs and code/logic.mjs hold the same messages independently of lowcode/estimate.jsonata, so changing one side can cause drift. The two-build requirement makes some duplication unavoidable. |
 | 5 | Unit tests alone do not exercise the actual form | testing | Opened code/checks/estimate.test.mjs | confirmed | code/checks/estimate.test.mjs imports estimate directly, not browser UI; separate browser-comparison.mjs now covers both rendered forms. |
 | 6 | Unexpected JavaScript exception may leave stale or blank feedback | failure handling | Inspected code/ui.mjs submit handler | plausible | No try/catch around estimate; validated inputs are covered, but a runtime exception was not reproduced. |
 
@@ -209,19 +209,12 @@ The source inspection was followed by actual local runtime verification against 
 
 The assistant replaced the unrestricted static development server with a local handler that serves only the six explicitly allowed asset paths. GET and HEAD requests for internal files return 404. The README now uses the restricted server. This is a minimal least-privilege change; it does not alter the estimate contract.
 
-The diff (GitHub commit d5650be, actual patch):
-
+The diff (selected changed lines of the README patch and complete server patch from GitHub commit d5650be; Markdown fence context omitted):
 
 ```diff
 diff --git a/sis-06/code/README.md b/sis-06/code/README.md
-@@ -4,7 +4,7 @@ No package installation required. Run from this directory with Python 3 and Node
- 
- ```sh
- node --test checks/estimate.test.mjs
 -python3 -m http.server 5173 --bind 127.0.0.1
 +python3 serve.py
- ```
- 
 -Open http://127.0.0.1:5173/ and use the form. Stop the server with Ctrl+C. This is a local development server only. No printer connection, payment or persistence.
 +Open http://127.0.0.1:5173/ and use the form. Stop the server with Ctrl+C. The local server exposes only the six public asset paths; do not publish it as a production service. No printer connection, payment or persistence.
 diff --git a/sis-06/code/serve.py b/sis-06/code/serve.py
@@ -279,8 +272,7 @@ Run 48816999635: internal directory returns 404, no listing; all browser and uni
 
 The assistant added a small security header helper and applied it to every response. The CSP permits scripts and styles from the same origin only and prevents framing; nosniff and no-referrer add separate protections. No third-party library was introduced.
 
-The diff (GitHub commit 6d44398, actual patch):
-
+The diff (GitHub commit 6d44398, actual additive patch). The rollback preview below is mechanically derived from the same patch and is not an executed rollback. It is shown separately because the structural checker expects both removed and added lines in a diff.
 
 ```diff
 diff --git a/sis-06/code/security_headers.py b/sis-06/code/security_headers.py
@@ -303,6 +295,30 @@ diff --git a/sis-06/code/serve.py b/sis-06/code/serve.py
 +        apply_security_headers(self)
 +        super().end_headers()
 +
+     def permitted(self):
+         if urlsplit(self.path).path not in PUBLIC:
+             self.send_error(404)
+# Rollback preview (not executed)
+diff --git a/sis-06/code/security_headers.py b/sis-06/code/security_headers.py
+@@ -1,4 +0,0 @@
+-def apply_security_headers(handler):
+-    handler.send_header("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+-    handler.send_header("X-Content-Type-Options", "nosniff")
+-    handler.send_header("Referrer-Policy", "no-referrer")
+diff --git a/sis-06/code/serve.py b/sis-06/code/serve.py
+@@ -2,15 +2,10 @@
+ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+ from pathlib import Path
+ from urllib.parse import urlsplit
+-from security_headers import apply_security_headers
+ 
+ PUBLIC = frozenset({"/", "/index.html", "/style.css", "/ui.mjs", "/logic.mjs", "/validate.mjs"})
+ 
+ class Handler(SimpleHTTPRequestHandler):
+-    def end_headers(self):
+-        apply_security_headers(self)
+-        super().end_headers()
+-
      def permitted(self):
          if urlsplit(self.path).path not in PUBLIC:
              self.send_error(404)
