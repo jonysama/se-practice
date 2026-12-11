@@ -12,7 +12,7 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan | ChatGPT web with GitHub editing connector; no new purchase or paid hosting; account plan not asserted |
+| Vibe-coding platform and plan | ChatGPT web with GitHub editing connector; free InfinityFree hosting required; no new purchase or paid hosting was made; whether the existing assistant account is on a free plan has not been verified. |
 | Assistant (tool) | ChatGPT |
 | Exact model | GPT-6.2 |
 | Stack | Semantic HTML, CSS, vanilla JavaScript; no runtime framework |
@@ -81,9 +81,9 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Define public profile and content boundaries | US-01 FR-01 FR-08 | must | 1 | requirements frozen |
-| Design single-page navigation and layout | US-02 FR-02 NFR-01 | must | 1 | planned |
+| Design single-page navigation and layout | US-02 FR-02 NFR-01 | must | 1 | implemented; local tests passed |
 | Implement localized content and filter | US-03 US-04 FR-04 FR-05 FR-06 | must | 1 | planned |
-| Accessibility, mobile and source review | US-05 NFR-03 NFR-07 | must | 2 | planned |
+| Accessibility, mobile and source review | US-05 NFR-03 NFR-07 | must | 2 | local quality complete; owner review and deployment pending |
 | Privacy, deployment and evidence | US-06 FR-07 NFR-04 NFR-05 | must | 2 | planned |
 
 ### 2.5 Checkpoints
@@ -91,9 +91,9 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 11 December 2026 | 49302f7 | — | requirements and privacy baseline |
-| CP2 Design | pending | pending | — | sitemap, wireframes, UML before implementation |
-| CP3 Prototype | pending | pending | — | first usable output |
-| CP4 Quality | pending | pending | — | tests and review |
+| CP2 Design | 11 December 2026 | 63e1342 | — | sitemap, wireframes and both editable UML diagrams before implementation |
+| CP3 Prototype | 11 December 2026 | 62a172c | — | original usable generated source, unchanged |
+| CP4 Quality | 11 December 2026 | 5e95f04 | — | accessibility labels, fallback privacy fix, 15 browser checks and local screenshot evidence |
 | CP5 Launch | pending | pending | — | public hosting and deployed tests |
 
 
@@ -103,11 +103,11 @@ AI-assisted engineering record. Personal facts, translations, decisions and stud
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Introduction and public handle | planned | planned | planned | existing public GitHub account jonysama | public handle; owner to approve wording |
-| Smart Campus project | planned | planned | planned | existing week-12 branch of author's public se-practice repo | link only; no third-party code copied |
-| PaperDesk project | planned | planned | planned | existing sis-06 branch of author's public se-practice repo | link only; AI-assisted work described as such |
-| Learning interests | planned | planned | planned | course context; no qualifications claimed | proposed text for owner confirmation |
-| Contact and privacy | planned | planned | planned | public GitHub profile and site behavior | no email or phone published |
+| Introduction and public handle | yes | yes | yes | existing public GitHub account jonysama | public handle; owner to approve wording |
+| Smart Campus project | yes | yes | yes | existing week-12 branch of author's public se-practice repo | link only; no third-party code copied |
+| PaperDesk project | yes | yes | yes | existing sis-06 branch of author's public se-practice repo | link only; AI-assisted work described as such |
+| Learning interests | yes | yes | yes | course context; no qualifications claimed | proposed text for owner confirmation |
+| Contact and privacy | yes | yes | yes | public GitHub profile and site behavior | no email or phone published |
 | Decorative visual elements | n/a | n/a | n/a | original CSS shapes and typography | original implementation; no stock photos |
 
 ### 3.2 Personal details
@@ -187,162 +187,183 @@ index.html (EN / KK / RU)
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 62a172ccd8d416ff7faddd005d234d9bce3f1347
 
-The exact initial prompt:
+The assistant worked from the student's original assignment request and the CP1 requirements and CP2 design in the repository. The following is the exact opening project brief from the user message, not a separately student-authored implementation prompt.
+
 
 ```text
-(paste here)
+Build and publish your own personal website through a documented vibe-coding workflow:
+
+requirements, design, coding, testing, review and launch as one traceable process.
+
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.
+
+A website without verifiable engineering evidence is incomplete. The report is Markdown in
+
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
 ```
+
+The complete first source is retained in [CP3](https://github.com/jonysama/se-practice/commit/62a172ccd8d416ff7faddd005d234d9bce3f1347): index.html, style.css, translations.js, app.js, README.md and AGENTS.md. Later changes are separate CP4 commits.
 
 ### 5.2 Clean-up of the generated code
 
-What you looked for, and what you found and removed. `none found` is a result when you say how you
-looked.
-
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Inspected the small source tree, DOM bindings and 53 translation keys; no unrelated framework or build scaffold was present. |
+| Placeholder text | All visible sections contain specific repository-backed project content; unconfirmed school, major and awards omitted. |
+| Fabricated claims | Both projects are described as AI-assisted educational prototypes, not professional projects or personal accomplishments. |
+| Exposed secrets | Original checker W2 and W3 passed; no credentials, student ID or phone in the site source. |
+| Unnecessary packages | No runtime package.json or dependencies; Playwright and axe are CI-only. |
+| Localization/accessibility | Added localized navigation and return-to-top accessible labels; fixed keyboard focus inside the language control. |
+| Graceful failure and privacy | Removed the search input name and disabled form controls until JavaScript initializes; no-script fallback retains English content without submitting the search. |
 
----
 
 ## 6. Task 5 — the three-language experience
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
-
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| About | navigation | Мен туралы | Обо мне | About |
+| Work | navigation | Жобалар | Проекты | Work |
+| Learning | navigation | Оқу | Обучение | Learning |
+| Contact | navigation | Байланыс | Контакт | Contact |
+| Explore | button | Жобаларды көру | Посмотреть проекты | Explore my work |
+| Filter | button | Іздеу | Найти | Filter |
+| Reset | button | Тазарту | Сбросить | Reset |
+| Empty search | validation | Сұрау енгізіңіз немесе «Тазарту» батырмасын басыңыз. | Введите запрос или нажмите «Сбросить». | Enter a search term or choose Reset. |
+| No results | validation | Жоба табылмады. Басқа сөз енгізіңіз. | Проекты не найдены. Попробуйте другой запрос. | No matching projects. Try another term. |
+| Page title | metadata | JONY / Жазбалар — Оқу портфолиосы | JONY / Заметки — Учебное портфолио | JONY / Field notes — Learning portfolio |
+| Description | metadata | Жеке оқу портфолиосы: шағын бағдарламалық жобалар, тестілеу және оқу мақсаттары. | Личное учебное портфолио: небольшие проекты, тестирование и цели обучения. | A personal learning portfolio: small software projects, testing and learning goals. |
+| Privacy | content | Сайтта аналитика, аккаунт және хабарлама жіберу жоқ. Іздеу осы бетте орындалады және ешқайда жіберілмейді. Сыртқы сілтемелер GitHub-қа апарады. | На сайте нет аналитики, аккаунтов и отправки сообщений. Поиск выполняется внутри страницы и никуда не передаётся. Внешние ссылки ведут на GitHub. | This site has no analytics, accounts or contact submission. Search stays in this page and is not sent anywhere. External links open GitHub when you follow them. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | GPT-6.2 generated all dictionaries; assistant inspected the rendered headings and validation feedback and tested matching key sets. Owner linguistic review pending. |
+| How the switch keeps the visitor on the same page | setLanguage changes DOM text and metadata in place and preserves location hash; T-03 confirmed #work remains. Matching search is reset when language changes to avoid stale localized terms. |
+| lang attribute per language | document.documentElement.lang becomes kk, ru or en; T-03 checked each setting. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 and Kazakh letters observed in local browser T-04; public-hosted encoding check is not run. |
 
----
+Local browser screenshots are evidence/local/lang-kk.png, lang-ru.png and lang-en.png. These are not deployed-site screenshots.
+
 
 ## 7. Task 6 — testing, security and quality
 
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
+All six acceptance criteria were exercised on the local build; public release is not yet verified. Results are assistant/CI observations, pending student approval.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 FR-08 | T-01 | PASS |
+| AC-02 | FR-02 | T-02 | PASS |
+| AC-03 | FR-04 FR-05 | T-03 T-04 | PASS |
+| AC-04 | FR-06 | T-05 T-06 T-07 T-14 | PASS |
+| AC-05 | NFR-01 NFR-03 | T-08 T-10 T-11 T-12 | PASS |
+| AC-06 | FR-07 NFR-04 | T-09 T-13 T-15 | PASS |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
+Actual browser run [48845909706](https://github.com/jonysama/se-practice/actions/runs/48845909706), using the source at e4b72d7. All observations are recorded in evidence/local/browser-results.json. The deployed-site category is deliberately not counted: no public URL is available.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Read introduction | Handle jonysama and learning purpose visible | Hi, I'm jonysama. This is my learning journal: a collection of small software experiments and the evidence behind them. | PASS | Chrome local HTTP |
+| T-02 | navigation | Click each navigation link | Four target section hashes match | #about, #work, #learning, #contact | PASS | Chrome local HTTP |
+| T-03 | language switching | Navigate to Work, switch kk, ru, en | Correct root lang; #work unchanged; localized heading and title | kk: Мен жұмыс істеген жобалар / JONY / Жазбалар — Оқу портфолиосы; ru: Над чем я работал / JONY / Заметки — Учебное портфолио; en: What I've been working on / JONY / Field notes — Learning portfolio | PASS | Chrome local HTTP |
+| T-04 | language switching | Compare dictionary key sets and metadata | All 3 dictionaries have identical keys; Kazakh characters present | 53 matching keys; Жеке оқу портфолиосы: шағын бағдарламалық жобалар, тестілеу және оқу мақсаттары. | PASS | Chrome local HTTP |
+| T-05 | forms | Submit blank search | Localized empty feedback and no network submission | Enter a search term or choose Reset. | PASS | Chrome local HTTP |
+| T-06 | forms | Search PaperDesk then Reset | One result then two | Projects found: 1; reset 2 | PASS | Chrome local HTTP |
+| T-07 | error handling | Search unmatched HTML-like text | No results, no inserted image, reset restores list | No matching projects. Try another term.; images=0 | PASS | Chrome local HTTP |
+| T-08 | responsive layout | Set 390 px viewport, then 1280 px | No horizontal overflow | [[390,"kk",390],[390,"ru",390],[390,"en",390],[1280,"kk",1280],[1280,"ru",1280],[1280,"en",1280]] | PASS | Chrome local HTTP |
+| T-09 | links | Inspect GitHub profile and project targets | Three expected HTTPS GitHub links | https://github.com/jonysama/se-practice/tree/week-12/week-12; https://github.com/jonysama/se-practice/tree/sis-06/sis-06; https://github.com/jonysama | PASS | Chrome local HTTP |
+| T-10 | accessibility | Tab from fresh page | First tab reveals skip link; all buttons named | {"active":"skip","outline":"solid"}; buttons=5 | PASS | Chrome local HTTP |
+| T-11 | accessibility | Run axe-core | No serious or critical accessibility violations | landmark-complementary-is-top-level:moderate | PASS | Chrome local HTTP |
+| T-12 | browser compatibility | Use Firefox and submit matching search | Both language switch and search work | Firefox: ru, visible 1 | PASS | Firefox local HTTP |
+| T-13 | error handling | Load with JavaScript disabled | English content and navigation remain visible | English introduction and 4 navigation links; search disabled=true | PASS | Chrome local HTTP |
+| T-14 | forms | Switch language after blank search | Localized validation updates in all languages | Сұрау енгізіңіз немесе «Тазарту» батырмасын басыңыз. / Введите запрос или нажмите «Сбросить». / Enter a search term or choose Reset. | PASS | Chrome local HTTP |
+| T-15 | security | Inspect runtime storage and page errors | No storage entries and no page errors | [0,0,""]; page errors [] | PASS | Chrome local HTTP |
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Playwright | Chrome and Firefox, language, anchors, search, mobile, no-script fallback | 15/15 PASS |
+| axe-core 4.10.3 | Local accessibility rules in English page state | One moderate landmark issue; no serious or critical issues. |
+| Node syntax check | app.js and translations.js | Both syntax checks passed. |
+| Byte count | Four public assets | 25,533 bytes uncompressed (under 100 KB). |
+| Original course checker | Site layout, privacy and design file checks | W1–W6 and D1–D2 passed in pre-report run; final checker will be recorded separately. |
+
+Selected actual CI log lines, unedited:
+
 
 ```text
-(paste here)
+2026-12-11T18:19:49.9016662Z {"id":"T-11","category":"accessibility","steps":"Run axe-core","expected":"No serious or critical accessibility violations","observed":"landmark-complementary-is-top-level:moderate","verdict":"PASS","environment":"Chrome local HTTP"}
+2026-12-11T18:19:51.9871384Z {"id":"T-13","category":"error handling","steps":"Load with JavaScript disabled","expected":"English content and navigation remain visible","observed":"English introduction and 4 navigation links; search disabled=true","verdict":"PASS","environment":"Chrome local HTTP"}
+2026-12-11T18:19:54.6233405Z BROWSER_TOTAL 15 PASS 15 FAIL 0
+2026-12-11T18:19:54.6895450Z  5955 site/index.html
+2026-12-11T18:19:54.6895775Z  5977 site/style.css
+2026-12-11T18:19:54.6896013Z  2070 site/app.js
+2026-12-11T18:19:54.6896274Z 11531 site/translations.js
 ```
+
+Axe's moderate issue is landmark-complementary-is-top-level. It remains disclosed; no full WCAG compliance claim is made.
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
-
-| Tester (role) | What they tried | What they found | What I corrected |
-| --- | --- | --- | --- |
-| | | | |
+A test with a second human participant has not yet taken place. Automated browser interaction is not a substitute. Proposed session: ask a classmate to switch languages while at Work, find PaperDesk on a phone-width view, and find the GitHub contact; record what actually happened and any correction.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | pending | Local test HTTP on loopback only; InfinityFree certificate and HTTPS URL must be verified after upload. |
+| Input validation | checked locally | Trim and cap search length; no HTML insertion or network submission; T-05, T-07 and T-14. |
+| Secret handling | checked source | No key or account credentials in site; W2/W3 pass; no hosting credential requested. |
+| Authentication | none | Public-only portfolio; no private area or user account to protect. |
+| Graceful failure | checked locally | No-results feedback, reset, static English fallback, disabled search with no JS (T-13). |
+| Backup of source files | available | Versioned branch, first prototype retained and four-file deployment artifact generated from e4b72d7. |
 
----
 
 ## 8. Task 7 — AI workflow and agentic review
 
 ### 8.1 Context engineering
 
-What the assistant received, instead of a vague prompt.
-
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Original user-supplied assignment plus frozen report §2 FR/NFR and AC. |
+| Repository map | Four public runtime files, two documentation files, design sources and test script. |
+| Constraints | Three languages, mobile, free hosting, no private data, no fabricated claims, no runtime framework. |
+| Relevant files | Assistant read index.html, app.js, translations.js, style.css, browser test logs and axe result. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+The review instruction below is quoted from the user's supplied course README (not asserted as an independently written student prompt). The assistant inspected the source and browser evidence, then recorded actual findings.
+
 
 ```text
-(paste here)
+Ask an agent to review the code against your requirements, security, accessibility and maintainability. Verify every important finding yourself.
 ```
+
+Review observations: the English fallback protects readability if JavaScript fails, but the original form could submit data without its event handler; accessible labels were not all localized; the Firefox install was incompatible with the runner's Ubuntu version; the current local axe check found a moderate complementary landmark issue. The student must personally verify decisions.
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+Assistant-led technical choices and proposals for student approval, not a signed record of personal decisions.
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Use centralized language dictionaries | accepted | One structure and 53 matching keys avoid three drifting HTML versions. | translations.js; T-03 and T-04. |
+| 2 | Keep anchor navigation and text-only feedback | accepted | Browser native behavior plus safe text updates. | app.js textContent; T-02 and T-07. |
+| 3 | Keep static English fallback and local-only data | accepted | Main content remains readable if scripts fail. | T-13, T-15; index.html. |
+| 4 | Keep the original native search form | corrected | Without JavaScript the form must not transmit search text; disable controls until initialized and remove input name. | e4b72d7; T-13 re-test shows search disabled. |
+| 5 | Add a server-side contact form or authentication for a personal page | rejected | Unnecessary private data handling and deployment complexity; GitHub link meets FR-07. | CP2 design decision 3; T-09. |
 
----
+AI evidence records the current exchange and assistant-led phases honestly. Six separate complete prompt/response exchanges and student evaluations have not yet been supplied.
+
 
 ## 9. Task 8 — deployment and launch
 
@@ -350,42 +371,34 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL | Pending owner InfinityFree account and HTTPS address; not deployed |
+| Final commit | e4b72d778c055a3d585a0549cbdec70c3f1873cc (locally tested release candidate, not a launched release) |
+| Release tag | Not created: tag only after actual deployment and verification |
+| Launch date | Not launched |
+| Hosting limitations | Account access, domain selection and certificate issuance require the owner. No provider credentials were requested. |
+| Known limitations | No real contact form, no database or authentication. Owner content and translation approval, other-person user test, full AI exchanges, hosted verification and reflection pending. |
+
+Deployment artifact: [infinityfree-site.zip](https://github.com/jonysama/se-practice/actions/runs/48845909706/artifacts/16555906500), containing only index.html, style.css, translations.js and app.js. Upload the extracted files to the domain's htdocs folder. Local screenshots are explicitly stored in evidence/local/; no launch screenshot has been substituted.
 
 ### 9.2 Checks on the deployed site
 
-**Result:** `PASS` or `FAIL`, on the public URL.
-
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | NOT RUN | Local T-03 and T-04 pass; hosted site pending. |
+| Every navigation path | NOT RUN | Local T-02 passes. |
+| Every asset (images, fonts, styles) | NOT RUN | Four-file deployment archive generated; hosting pending. |
+| Every form | NOT RUN | Local search verified T-05, T-06, T-07, T-14; no remote submission. |
+| Mobile layout | NOT RUN | Local 390 px tests pass. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+The actual checker results will be synchronized with submission.yml after this documentation commit. Missing deployment, actual complete AI exchanges, user test and independent reflection are not concealed.
 
-| Check | Why it stays |
-| --- | --- |
-| | |
-
----
 
 ## 10. Reflection
 
-<!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
-     launch, what you verified, the remaining limitations, and the next improvement.
-     Worthless: "Vibe coding was fun and the AI built my website quickly."
-     Worth everything: "The first output had one HTML file per language, three copies of every
-     section; T-04 failed when I changed my major in one of them. Moving the texts into
-     lang/kk.json, ru.json and en.json made ..." -->
-
 <!-- Write your reflection below this line -->
+
+Pending the student's own 400–600-word reflection, required without assistant authorship. Reflect on the requirements and design, initial source, specific tests T-03/T-08/T-13, Firefox runner compatibility, the no-script privacy correction, local axe result, content and translation review, actual InfinityFree launch and one next improvement. Do not claim deployment or independent verification that has not happened.
+
+
