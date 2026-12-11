@@ -414,11 +414,9 @@ Other deployed tests: T-13 and T-15 FAIL as explained in §7.2. No claim of unre
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-| Check | Why it stays |
-| --- | --- |
-| A1 | Six retrospective exchanges and reflection excerpts are now recorded. Their eligibility as original workflow evidence requires instructor judgement; checker result pending. |
+The original checker run [48856182643](https://github.com/jonysama/se-practice/actions/runs/48856182643), at commit 5b44d10, measured 26 PASS, 0 FAIL, 0 ERROR. A1, L11 and L15 passed the structural checks, with six retrospective AI exchanges, four reported manual user-test rows and a 506-word student-supplied reflection. No structural FAIL remains.
 
-Original checker run 48850672865 recorded 23 PASS, 3 FAIL, 0 ERROR. The release tag was then confirmed through the GitHub tag reference. Public browser FAIL results are retained and explained, not hidden.
+The public browser tests T-13 and T-15 still fail, as recorded in §7.2 and §9.1. The moderate axe finding, cross-language project search and mobile focus order are not claimed fixed. External project navigation was not verified by the manual tester due to network restrictions. The retrospective AI exchanges and student feedback/reflection were archived after the original deadline; the checker does not establish that every original workflow phase or deadline requirement was satisfied. The private student ID remains omitted from the public declaration.
 
 ## 10. Reflection
 
