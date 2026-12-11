@@ -39,3 +39,4 @@ form.addEventListener('submit', event => {
 });
 form.addEventListener('reset', () => { mode = 'all'; term = ''; renderResults(); });
 setLanguage('en');
+for (const control of form.querySelectorAll('input, button')) control.disabled = false;
