@@ -392,8 +392,18 @@ Deployment artifact: [infinityfree-site.zip](https://github.com/jonysama/se-prac
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The actual checker results will be synchronized with submission.yml after this documentation commit. Missing deployment, actual complete AI exchanges, user test and independent reflection are not concealed.
+| Check | Why it stays |
+| --- | --- |
+| E1 | Desktop/mobile launch screenshots require the actual InfinityFree URL. Local prototype screenshots are not launch evidence. |
+| E2 | Three language screenshots exist locally, but not on the deployed site. |
+| A1 | Six distinct, complete student/AI exchanges with evaluations have not been supplied. |
+| L4 | CP1–CP4 recorded; CP5 cannot be claimed before publication. |
+| L10 | Fifteen local tests passed; the deployed-site category is not yet run. |
+| L11 | Real automated tests recorded, but no other-person manual user test yet. |
+| L14 | No verified public HTTPS URL, release tag or deployed checks. |
+| L15 | Student's independently written 400–600-word reflection is pending. |
 
+Actual checker run [48846562021](https://github.com/jonysama/se-practice/actions/runs/48846562021): 18 PASS, 8 FAIL, 0 ERROR. The declaration records these numbers. These are structural checks, not an assigned grade.
 
 ## 10. Reflection
 
