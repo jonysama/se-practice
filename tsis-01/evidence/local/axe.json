@@ -1,0 +1,36 @@
+[
+  {
+    "id": "landmark-complementary-is-top-level",
+    "impact": "moderate",
+    "tags": [
+      "cat.semantics",
+      "best-practice"
+    ],
+    "description": "Ensure the complementary landmark or aside is at top level",
+    "help": "Aside should not be contained in another landmark",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/landmark-complementary-is-top-level?application=axeAPI",
+    "nodes": [
+      {
+        "any": [
+          {
+            "id": "landmark-is-top-level",
+            "data": {
+              "role": null
+            },
+            "relatedNodes": [],
+            "impact": "moderate",
+            "message": "The null landmark is contained in another landmark."
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "moderate",
+        "html": "<aside><h3 data-i18n=\"privacyTitle\">Privacy</h3><p data-i18n=\"privacy\">This site has no analytics, accounts or contact submission. Search stays in this page and is not sent anywhere. External links open GitHub when you follow them.</p></aside>",
+        "target": [
+          "aside"
+        ],
+        "failureSummary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+      }
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "T-01",
+    "category": "navigation",
+    "steps": "Read introduction",
+    "expected": "Handle jonysama and learning purpose visible",
+    "observed": "Hi, I'm jonysama. This is my learning journal: a collection of small software experiments and the evidence behind them.",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-02",
+    "category": "navigation",
+    "steps": "Click each navigation link",
+    "expected": "Four target section hashes match",
+    "observed": "#about, #work, #learning, #contact",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-03",
+    "category": "language switching",
+    "steps": "Navigate to Work, switch kk, ru, en",
+    "expected": "Correct root lang; #work unchanged; localized heading and title",
+    "observed": "kk: Мен жұмыс істеген жобалар / JONY / Жазбалар — Оқу портфолиосы; ru: Над чем я работал / JONY / Заметки — Учебное портфолио; en: What I've been working on / JONY / Field notes — Learning portfolio",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-04",
+    "category": "language switching",
+    "steps": "Compare dictionary key sets and metadata",
+    "expected": "All 3 dictionaries have identical keys; Kazakh characters present",
+    "observed": "53 matching keys; Жеке оқу портфолиосы: шағын бағдарламалық жобалар, тестілеу және оқу мақсаттары.",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-05",
+    "category": "forms",
+    "steps": "Submit blank search",
+    "expected": "Localized empty feedback and no network submission",
+    "observed": "Enter a search term or choose Reset.",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-06",
+    "category": "forms",
+    "steps": "Search PaperDesk then Reset",
+    "expected": "One result then two",
+    "observed": "Projects found: 1; reset 2",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-07",
+    "category": "error handling",
+    "steps": "Search unmatched HTML-like text",
+    "expected": "No results, no inserted image, reset restores list",
+    "observed": "No matching projects. Try another term.; images=0",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-08",
+    "category": "responsive layout",
+    "steps": "Set 390 px viewport, then 1280 px",
+    "expected": "No horizontal overflow",
+    "observed": "[[390,\"kk\",390],[390,\"ru\",390],[390,\"en\",390],[1280,\"kk\",1280],[1280,\"ru\",1280],[1280,\"en\",1280]]",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-09",
+    "category": "links",
+    "steps": "Inspect GitHub profile and project targets",
+    "expected": "Three expected HTTPS GitHub links",
+    "observed": "https://github.com/jonysama/se-practice/tree/week-12/week-12; https://github.com/jonysama/se-practice/tree/sis-06/sis-06; https://github.com/jonysama",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-10",
+    "category": "accessibility",
+    "steps": "Tab from fresh page",
+    "expected": "First tab reveals skip link; all buttons named",
+    "observed": "{\"active\":\"skip\",\"outline\":\"solid\"}; buttons=5",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-11",
+    "category": "accessibility",
+    "steps": "Run axe-core",
+    "expected": "No serious or critical accessibility violations",
+    "observed": "landmark-complementary-is-top-level:moderate",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-12",
+    "category": "browser compatibility",
+    "steps": "Use Firefox and submit matching search",
+    "expected": "Both language switch and search work",
+    "observed": "Firefox: ru, visible 1",
+    "verdict": "PASS",
+    "environment": "Firefox local HTTP"
+  },
+  {
+    "id": "T-13",
+    "category": "error handling",
+    "steps": "Load with JavaScript disabled",
+    "expected": "English content and navigation remain visible",
+    "observed": "English introduction and 4 navigation links; search disabled=true",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-14",
+    "category": "forms",
+    "steps": "Switch language after blank search",
+    "expected": "Localized validation updates in all languages",
+    "observed": "Сұрау енгізіңіз немесе «Тазарту» батырмасын басыңыз. / Введите запрос или нажмите «Сбросить». / Enter a search term or choose Reset.",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  },
+  {
+    "id": "T-15",
+    "category": "security",
+    "steps": "Inspect runtime storage and page errors",
+    "expected": "No storage entries and no page errors",
+    "observed": "[0,0,\"\"]; page errors []",
+    "verdict": "PASS",
+    "environment": "Chrome local HTTP"
+  }
+]
