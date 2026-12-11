@@ -14,10 +14,9 @@ export interface AvailabilityResult {
   message: string;
 }
 
-const messages: Record<ReasonCode, string> = {
+const messages: Record<Exclude<ReasonCode, 'too_long'>, string> = {
   invalid_time: 'Enter valid HH:MM times and a positive whole-minute duration ending by 24:00.',
   past_time: 'Choose a start time later than the current time.',
-  too_long: 'A booking can last at most 120 minutes.',
   room_blocked: 'Room A-101 is blocked.',
   overlap: 'The requested interval overlaps an existing booking.',
   available: 'Room A-101 is available for the requested interval.'
@@ -27,5 +26,8 @@ export function checkAvailability(input: AvailabilityInput): AvailabilityResult 
   const request = validateRequest(input);
   const reasonCode: ReasonCode = request === null ? 'invalid_time' :
     availabilityReason({ ...request, bookings: BOOKINGS.map(({ start, end }) => ({ start, end })) });
-  return { isAvailable: reasonCode === 'available', reasonCode, message: messages[reasonCode] };
+  const message = reasonCode === 'too_long'
+    ? `You requested ${Number(input.durationMinutes)} minutes. Choose 120 minutes or less.`
+    : messages[reasonCode];
+  return { isAvailable: reasonCode === 'available', reasonCode, message };
 }

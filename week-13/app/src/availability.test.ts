@@ -39,3 +39,11 @@ describe('Week 12 common contract', () => {
     expect(checkAvailability({ ...base, start: '23:00' }).reasonCode).toBe('available');
   });
 });
+
+it('C3 gives actionable feedback for 121 minutes while C2 accepts 120', () => {
+  const result = checkAvailability({ ...base, durationMinutes: '121' });
+  expect(result.reasonCode).toBe('too_long');
+  expect(result.isAvailable).toBe(false);
+  expect(result.message).toBe('You requested 121 minutes. Choose 120 minutes or less.');
+  expect(checkAvailability({ ...base, durationMinutes: '120' }).reasonCode).toBe('available');
+});
