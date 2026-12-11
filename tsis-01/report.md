@@ -376,7 +376,7 @@ AI evidence records the current exchange and assistant-led phases honestly. Six 
 | --- | --- |
 | Public URL | https://zhanibek-portfolio.gt.tc/ |
 | Final commit | e4b72d778c055a3d585a0549cbdec70c3f1873cc (four public files in the deployed bundle) |
-| Release tag | Pending tag creation for the verified source commit |
+| Release tag | tsis-01-v1.0.0 (verified Git ref pointing to deployed source) |
 | Launch date | 11 December 2026 |
 | Hosting limitations | Free InfinityFree subdomain; owner created the account and uploaded the archive. DNS and hosting service warnings appeared during setup. Hosted no-JavaScript check timed out and a host verification cookie appeared. No credentials requested. |
 | Known limitations | No contact submission, no database or authentication. One moderate accessibility finding, T-13 and T-15 failed on the host, independent user test, full AI exchanges and reflection outstanding. |
@@ -401,10 +401,9 @@ Other deployed tests: T-13 and T-15 FAIL as explained in §7.2. No claim of unre
 | --- | --- |
 | A1 | Six distinct complete student/AI exchanges and evaluations not yet provided. |
 | L11 | No other-person user test recorded. |
-| L14 | Release tag creation is pending. |
 | L15 | Student reflection pending. |
 
-Structural checker results will be synchronized after the actual run. Public browser FAIL results are retained and explained, not hidden.
+Original checker run 48850672865 recorded 23 PASS, 3 FAIL, 0 ERROR. The release tag was then confirmed through the GitHub tag reference. Public browser FAIL results are retained and explained, not hidden.
 
 ## 10. Reflection
 

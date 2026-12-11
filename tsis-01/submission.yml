@@ -15,7 +15,7 @@ assistant:
 site:
   url: "https://zhanibek-portfolio.gt.tc/"
   final_commit: e4b72d778c055a3d585a0549cbdec70c3f1873cc
-  release_tag: ""
+  release_tag: "tsis-01-v1.0.0"
   launch_date: "2026-12-11"
   languages: [kk, ru, en]
   authentication: none
@@ -30,11 +30,11 @@ counts:
   exchanges: 0
 
 checker:
-  pass: 18
-  fail: 8
+  pass: 23
+  fail: 3
   error: 0
-  commit: 280b1aa
-  known_fails: [A1, E1, E2, L4, L10, L11, L14, L15]
+  commit: 0f03816
+  known_fails: [A1, L11, L15]
 
 review_findings:
   - "FR-05 and T-03: switching languages keeps the work anchor and updates document language and title."
