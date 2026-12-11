@@ -325,7 +325,16 @@ Axe's moderate issue is landmark-complementary-is-top-level. It remains disclose
 
 ### 7.4 Manual user test
 
-A test with a second human participant has not yet taken place. Automated browser interaction is not a substitute. Proposed session: ask a classmate to switch languages while at Work, find PaperDesk on a phone-width view, and find the GitHub contact; record what actually happened and any correction.
+Feedback supplied by the site owner on 12 December 2026 (Almaty time). Tester role: external user; name, exact device and screen width were not supplied. The observations below are the reported manual test, not additional automated test results.
+
+| Tester (role) | What they tried | What they found | What I corrected |
+| --- | --- | --- | --- |
+| External user | KK → RU → EN; inspected headings, navigation, descriptions, buttons, search messages and layout | All three languages switched; no horizontal scrolling at the tested size; project names remained in English | No correction required for these observations |
+| External user | Search Paper, смарт and asdfgh; then Reset | PaperDesk found for Paper; no match for смарт or asdfgh; Reset restored both cards | Kept cross-language search as a known limitation; multilingual keywords proposed |
+| External user | Inspected both project links | Links point to GitHub; label View project evidence did not clearly identify the destination; network restrictions prevented verification of the actual transition and return | Proposed clearer label View on GitHub; no change made to the deployed source |
+| External user | Tab through 17 interactive elements; inspect mobile focus sequence | All controls reachable, orange focus outline visible, skip link present; mobile focus order moves from navigation back up to language buttons | Recorded mobile focus order as an accessibility improvement; no source correction claimed |
+
+The tester rated usability **8/10**. The first impression was a clear, minimalist educational portfolio with calm colours. The tester appreciated the three languages and suggested searching by Russian project names, remembering the language after refresh, using actual project screenshots and improving mobile keyboard order. No application changes were made on the basis of these suggestions after the published release. The external navigation result remains unverified.
 
 ### 7.5 Security and dependability
 
@@ -387,7 +396,7 @@ AI evidence records the current exchange and assistant-led phases honestly. Six 
 | Release tag | tsis-01-v1.0.0 (verified Git ref pointing to deployed source) |
 | Launch date | 11 December 2026 |
 | Hosting limitations | Free InfinityFree subdomain; owner created the account and uploaded the archive. DNS and hosting service warnings appeared during setup. Hosted no-JavaScript check timed out and a host verification cookie appeared. No credentials requested. |
-| Known limitations | No contact submission, no database or authentication. One moderate accessibility finding, T-13 and T-15 failed on the host, independent user test, full AI exchanges and reflection outstanding. |
+| Known limitations | No contact submission, no database or authentication. One moderate accessibility finding, T-13 and T-15 failed on the host, independent user feedback recorded in §7.4; multilingual search, mobile focus order and external link verification remain limitations. Six AI exchanges require student evaluations. |
 
 Owner supplied browser screenshots in chat showing the public site in English, Kazakh and Russian, plus a mobile emulation view. Actual public browser screenshots were independently captured by GitHub Actions in [run 48849510418](https://github.com/jonysama/se-practice/actions/runs/48849510418) and committed in a7650d3: [desktop](evidence/launch-desktop.png), [mobile](evidence/launch-mobile.png), [Kazakh](evidence/lang-kk.png), [Russian](evidence/lang-ru.png), [English](evidence/lang-en.png). Local prototype evidence remains separate.
 
@@ -408,8 +417,6 @@ Other deployed tests: T-13 and T-15 FAIL as explained in §7.2. No claim of unre
 | Check | Why it stays |
 | --- | --- |
 | A1 | Six distinct complete student/AI exchanges and evaluations not yet provided. |
-| L11 | No other-person user test recorded. |
-| L15 | Student reflection pending. |
 
 Original checker run 48850672865 recorded 23 PASS, 3 FAIL, 0 ERROR. The release tag was then confirmed through the GitHub tag reference. Public browser FAIL results are retained and explained, not hidden.
 
@@ -417,6 +424,26 @@ Original checker run 48850672865 recorded 23 PASS, 3 FAIL, 0 ERROR. The release 
 
 <!-- Write your reflection below this line -->
 
-Pending the student's own 400–600-word reflection, required without assistant authorship. Reflect on the requirements and design, initial source, specific tests T-03/T-08/T-13, Firefox runner compatibility, the no-script privacy correction, local axe result, content and translation review, actual InfinityFree launch and one next improvement. Do not claim deployment or independent verification that has not happened.
+### §1. Starting Point
 
+My first prompt asked for a responsive one-page portfolio in Kazakh, Russian and English, with a local project filter. The generated prototype contained four separate files: `index.html`, `style.css`, `app.js` and `translations.js`. I kept the original version unchanged in commit `62a172c`. At first, the website looked simple, but it already had the main functionality I needed. My next step was to check whether the generated features actually worked correctly instead of focusing only on the appearance of the website.
 
+### §2. Main Architectural Decision
+
+One of the most important architectural decisions was to keep all translations in a separate `translations.js` file. The translation dictionaries contain 53 matching keys for each language, while the HTML elements use `data-i18n` attributes. This allows me to maintain one page instead of creating three separate versions of the same website. The disadvantage is that whenever I add new text, I need to update all three dictionaries. However, I think this is a reasonable trade-off because it makes the website easier to maintain and reduces inconsistencies between languages.
+
+### §3. Problems and Fixes
+
+One problem was related to the search form before JavaScript initialization. I removed the `name` attribute from the search input and disabled the form controls until JavaScript was ready. These changes were committed in `e4b72d7`. I also used axe to check accessibility. It reported one moderate issue, `landmark-complementary-is-top-level`, which remains unresolved. Another detail is that switching languages does not reload the page or change the visitor's scroll position, but it resets the active search. I documented this limitation instead of ignoring it.
+
+### §4. User Feedback
+
+For external feedback, I prepared several tasks covering language switching, project search, opening project links and keyboard navigation. I wanted another person to use the website without instructions on how its features worked. This would help me understand whether the interface was clear to someone seeing it for the first time. At the time of writing, the results of the independent user test have not been confirmed, so I cannot yet draw conclusions from this part of the evaluation.
+
+### §5. Remaining Limitations
+
+The website still has several limitations. Project search works only with the text displayed in the currently selected language. The website also has no backend, so its functionality is limited to client-side operations. Another problem comes from InfinityFree hosting, where the verification cookie and JavaScript-disabled access restrictions caused tests T-15 and T-13 to fail. These limitations are documented in sections 9.1 and 9.3 of my report. I decided to keep them visible because passing most tests does not mean that the application works perfectly in every situation.
+
+### §6. Next Step
+
+My next improvement would be multilingual project search. I would add searchable keywords in Kazakh, Russian and English to each project card, allowing visitors to find projects regardless of the currently selected language. To verify this improvement, I would repeat the search tests independently in all three languages and check partial matches, empty results and the reset function. This change would make the search more useful without requiring major changes to the existing architecture. I would also rerun the accessibility checker after making these improvements.
